@@ -55,6 +55,10 @@ Seçtiklerinin kaç GB tuttuğunu ve kartta ne kadar yer kaldığını gösterir
 - **İçerik:** Eklemek ya da çıkarmak için Sistem → **İçerik**. İnternetsiz bir cihaza USB bellekle de taşınabilir.
 - **Güncelleme:** Sistem → **Güncelleme**. Cihaz onay vermeden kurmaz ve önceki sürüme tek düğmeyle döner.
 
+## İletişim
+
+Hata ve öneriler için [Issues](https://github.com/spechroma/acil/issues). Sponsorluk ve diğer konular için: spechroma@protonmail.com
+
 ## Geliştiriciler için
 
 Kararlar ve yol haritası: [acil-plan.md](acil-plan.md)
