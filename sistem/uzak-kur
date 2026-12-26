@@ -1,0 +1,45 @@
+#!/bin/sh
+# Kartta, SSH ile bağlanınca çalıştırılır (Raspberry Pi OS Lite 64 bit, Armbian ya da Debian 13; 64 bit ARM):
+#   sudo sh sistem/uzak-kur
+# Kurulum ekranını ağa açar. Bilgisayarın tarayıcısından yazılan adres ve kodla açılır; seçimler bitince
+# içerik iner ve sistem/kur.sh bu cihaza uygulanır (paketler, araçlar, ekran). İnternet gerekir.
+# SSH bağlantısı kapansa da kurulum sürer. GERÇEK PI'DE HENÜZ DENENMEDİ.
+set -eu
+kaynak=$(cd "$(dirname "$0")/.." && pwd)
+icerik=/srv/acil/icerik
+dur() { echo "DURDU: $*" >&2; exit 1; }
+
+[ "$(id -u)" = 0 ] || dur "sudo ile çalıştır: sudo sh $0"
+[ "$(uname -m)" = aarch64 ] || dur "yalnız 64 bit ARM sistem (Raspberry Pi OS Lite 64 bit, Armbian ya da Debian)"
+. /etc/os-release
+[ "${VERSION_CODENAME:-}" = trixie ] || dur "Debian 13 (trixie) tabanlı sistem gerekir; bu cihazda: ${PRETTY_NAME:-bilinmiyor}"
+
+echo "Kurulum ekranı için gereken paketler kuruluyor..."
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -qq
+apt-get install -y -qq --no-install-recommends python3-fastapi python3-uvicorn python3-httpx python3-numpy ca-certificates >/dev/null
+
+# Kart bilgisayarda sistem/disk.sh ile hazırlandıysa içerik kendi bölümüne yazılır; yoksa kurulum ayrı bir dosya sistemi açar (acil/disk.py).
+mkdir -p $icerik
+if bolum=$(blkid -L acil-icerik) && ! mountpoint -q $icerik; then mount "$bolum" $icerik; fi
+
+kod=$(printf '%06d' $(( $(od -An -N4 -tu4 /dev/urandom | tr -d ' ') % 1000000 )))
+systemctl stop acil-uzak-kurulum 2>/dev/null || true
+systemctl reset-failed acil-uzak-kurulum 2>/dev/null || true
+systemd-run --quiet --unit acil-uzak-kurulum --collect --working-directory="$kaynak" \
+  --setenv=KURULUM_KODU="$kod" --setenv=KURULUM_HEDEF=$icerik \
+  python3 -m uvicorn --factory acil.setup:create_setup_app --host 0.0.0.0 --port 8070 --no-access-log
+
+adres=$(hostname -I | awk '{print $1}')
+sleep 2
+systemctl is-active --quiet acil-uzak-kurulum || { journalctl -u acil-uzak-kurulum -n 20 --no-pager >&2; dur "kurulum ekranı açılamadı"; }
+cat <<M
+
+Kurulum ekranı hazır. Bilgisayarının ya da telefonunun tarayıcısında aç:
+  http://$adres:8070
+  http://$(hostname).local:8070
+
+Kurulum kodu: $kod
+
+Bu pencereyi kapatabilirsin; kurulum cihazda sürer. Bittiğinde cihaz panelle yeniden açılır.
+M

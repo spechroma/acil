@@ -1,0 +1,25 @@
+#!/bin/sh
+# İçerik bölümü salt okunurdur. Güncellemek için geçici olarak yazmaya açar.
+#   sudo acil-icerik ac       yazmaya aç
+#   sudo acil-icerik kapat    diske yaz, yeniden salt okunur yap, servisleri yenile
+#   sudo acil-icerik buyut 20G   içerik dosyasını büyüt (yalnız içerik bölüm yerine dosyadaysa)
+yer=/srv/acil/icerik
+dosya=/srv/acil/icerik.img
+mountpoint -q $yer || { echo "$yer ayrı bir bölüm değil" >&2; exit 1; }
+case "${1:-}" in
+  ac)
+    # Dosyadaki içerik salt okunur bağlanınca aygıtı da salt okunur olur: yeniden bağlanır.
+    mount -o remount,rw $yer 2>/dev/null || { [ -f $dosya ] && umount $yer && mount -o loop,rw,noatime $dosya $yer; } &&
+      echo "Yazmaya açık. Bitince: sudo acil-icerik kapat" ;;
+  buyut)
+    [ -f $dosya ] || { echo "İçerik ayrı bir bölümde, dosya değil" >&2; exit 1; }
+    yeni=${2:?"Kullanım: acil-icerik buyut 20G"}
+    systemctl stop acil-kiwix acil-panel acil-misafir
+    umount $yer && truncate -s "$yeni" $dosya && e2fsck -fp $dosya && resize2fs -p $dosya && mount -o loop,ro,noatime $dosya $yer &&
+      systemctl restart acil-kiwix acil-panel acil-misafir && echo "Büyütüldü." ;;
+  kapat)
+    sync
+    mount -o remount,ro $yer || { echo "Bölüm kullanımda, kopyalamanın bitmesini bekle" >&2; exit 1; }
+    systemctl restart acil-kiwix acil-panel acil-misafir && echo "Salt okunur." ;;
+  *) echo "Kullanım: acil-icerik ac|kapat|buyut BOYUT" >&2; exit 1 ;;
+esac

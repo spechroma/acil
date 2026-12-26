@@ -1,0 +1,15 @@
+[Unit]
+Description=A.C.İ.L. kütüphanesi (Kiwix)
+After=network.target srv-acil-icerik.mount
+
+[Service]
+DynamicUser=yes
+InaccessiblePaths=-/var/lib/acil
+ExecStart=/bin/sh -c 'exec /usr/bin/kiwix-serve --blockexternal --port 8081 /srv/acil/icerik/*.zim'
+Restart=always
+RestartSec=5
+ProtectHome=yes
+PrivateDevices=yes
+
+[Install]
+WantedBy=multi-user.target

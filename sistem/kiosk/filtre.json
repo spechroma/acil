@@ -1,0 +1,9 @@
+[
+  {"trigger": {"url-filter": ".*"}, "action": {"type": "block"}},
+  {"trigger": {"url-filter": "^http://127\\.0\\.0\\.1:8080/"}, "action": {"type": "ignore-previous-rules"}},
+  {"trigger": {"url-filter": "^http://127\\.0\\.0\\.1:8070/"}, "action": {"type": "ignore-previous-rules"}},
+  {"trigger": {"url-filter": "^http://127\\.0\\.0\\.1:8081/"}, "action": {"type": "ignore-previous-rules"}},
+  {"trigger": {"url-filter": "^blob:"}, "action": {"type": "ignore-previous-rules"}},
+  {"trigger": {"url-filter": "^data:"}, "action": {"type": "ignore-previous-rules"}},
+  {"trigger": {"url-filter": "^about:"}, "action": {"type": "ignore-previous-rules"}}
+]

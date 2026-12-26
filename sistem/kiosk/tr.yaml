@@ -1,0 +1,70 @@
+# Ekran klavyesi: ğ ü ş ö ç doğrudan görünür (squeekboard'un kendi Türkçe düzeninde ikinci sayfadadır).
+---
+outlines:
+    default:     { width: 30, height: 52 }
+    change-view: { width: 45, height: 52 }
+    special-2:   { width: 45, height: 52 }
+    mode:        { width: 60, height: 52 }
+    spaceline:   { width: 180, height: 52 }
+
+views:
+    base:
+        - "q w e r t y u ı o p ğ ü"
+        - "a s d f g h j k l ş i ,"
+        - "show_upper z x c v b n m ö ç BackSpace"
+        - "show_numbers space . Return"
+    upper:
+        - "Q W E R T Y U I O P Ğ Ü"
+        - "A S D F G H J K L Ş İ ;"
+        - "show_upper Z X C V B N M Ö Ç BackSpace"
+        - "show_numbers space . Return"
+    numbers:
+        - "1 2 3 4 5 6 7 8 9 0 - +"
+        - "@ # ₺ % & / ( ) = * : ;"
+        - "show_symbols ! ? ' \" , _ ° â î BackSpace"
+        - "show_letters space . Return"
+    symbols:
+        - "~ ^ | < > [ ] { } $ € £"
+        - "× ÷ ± ½ ² ³ µ § © ® û Û"
+        - "show_numbers2 \\ ` « » • – … Â Î BackSpace"
+        - "show_letters space . Return"
+
+buttons:
+    show_upper:
+        action:
+            locking:
+                lock_view: "upper"
+                unlock_view: "base"
+        outline: "change-view"
+        icon: "key-shift"
+    BackSpace:
+        outline: "special-2"
+        icon: "edit-clear-symbolic"
+        action: "erase"
+    show_numbers:
+        action:
+            set_view: "numbers"
+        outline: "mode"
+        label: "123"
+    show_numbers2:
+        action:
+            set_view: "numbers"
+        outline: "change-view"
+        label: "123"
+    show_letters:
+        action:
+            set_view: "base"
+        outline: "mode"
+        label: "ABC"
+    show_symbols:
+        action:
+            set_view: "symbols"
+        outline: "change-view"
+        label: "*/="
+    space:
+        outline: "spaceline"
+        text: " "
+    Return:
+        outline: "mode"
+        icon: "key-enter"
+        keysym: "Return"

@@ -1,0 +1,11 @@
+# Kablolu ağdan erişimi açar ya da kapatır (acil/ag.py), root olarak: kablolu-ac, kablolu-kapat.
+# Panel yalnız "systemctl start" der (sistem/50-acil.rules).
+[Unit]
+Description=A.C.İ.L. kablolu ağ erişimi (%i)
+After=nftables.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/acil
+Environment=PYTHONPATH=/opt/acil
+ExecStart=/usr/bin/python3 -m acil.ag %i

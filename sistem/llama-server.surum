@@ -1,0 +1,4 @@
+# Pi için derlenmiş llama-server (.yerel/arm64-pi4/derle.sh, llama.cpp b13527, Cortex-A72, GLIBC 2.41).
+# Projede kopyası yoksa sistem/kur.sh buradan indirir ve SHA-256 ile doğrular.
+LLAMA_URL=https://github.com/spechroma/acil/releases/download/ek-dosyalar/llama-server-b13527-arm64
+LLAMA_SHA256=995b74ec2cc4545415c385ecddd7a43585b9c9e47b2cbb46836c4b89c9a72d56

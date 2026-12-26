@@ -1,0 +1,10 @@
+#!/bin/sh
+# Konteynerle kurulan araçları başlatır (acil-araclar.service). İmajı olmayan araç önce indirilir:
+# kurulumdan sonraki ilk açılışta internet gerekir. Olmazsa servis iki dakikada bir yeniden dener.
+hata=0
+for f in /opt/acil/araclar/*/compose.yaml; do
+  [ -e "$f" ] || continue
+  ad=$(basename "$(dirname "$f")")
+  docker compose -p "acil-$ad" -f "$f" up -d --remove-orphans || { echo "$ad başlatılamadı" >&2; hata=1; }
+done
+exit $hata

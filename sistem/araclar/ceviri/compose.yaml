@@ -1,0 +1,13 @@
+# LibreTranslate: http://CİHAZ:5100. Dil dosyaları ilk açılışta bir kez iner, sonra internetsiz çalışır.
+# İmaj katalogdaki sabit sürümdür: acil/araclar.py yanındaki .env dosyasına IMAJ olarak yazar.
+services:
+  libretranslate:
+    image: ${IMAJ:?katalogdaki imaj .env dosyasinda yok}
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      LT_HOST: 0.0.0.0
+      LT_PORT: "5100"
+      LT_LOAD_ONLY: tr,en,ar,fa,ru,uk,de,fr,es
+    volumes:
+      - /var/lib/acil-araclar/ceviri:/home/libretranslate/.local

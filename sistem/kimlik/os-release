@@ -1,0 +1,9 @@
+PRETTY_NAME="A.C.İ.L. @SURUM@ (deneme)"
+NAME="A.C.İ.L."
+VERSION_ID="@SURUM@"
+VERSION="@SURUM@ (deneme)"
+VERSION_CODENAME=trixie
+DEBIAN_CODENAME=trixie
+DEBIAN_VERSION_FULL=13
+ID=acil
+ID_LIKE=debian

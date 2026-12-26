@@ -1,0 +1,36 @@
+#!/bin/sh
+# A.C.İ.L. güncelleme paketi üretir.
+#   yayin/guncelleme-yap anahtar           imza anahtarını bir kez üretir. Özel anahtar projenin dışında durur:
+#                                          YEDEKLE. Kaybolursa kurulu cihazlar yeni güncelleme kabul etmez.
+#   yayin/guncelleme-yap pi [KLASÖR]       SURUM dosyasındaki sürümün paketini ve sunucu dizinini üretir
+#                                          (acil-TÜR-SÜRÜM.guncelleme, acil-TÜR.json). Varsayılan .yerel/guncelleme
+# Notlar ve gereken yeni Debian paketleri yayin/surum-notlari.json'dadır. Özel anahtarın yeri: ACIL_IMZA.
+# Pip araçlarının dosyaları pakete girer (internet gerekir); araç sürümleri kurulum/katalog.json'dadır.
+set -eu
+proje=$(cd "$(dirname "$0")/.." && pwd)
+ozel=${ACIL_IMZA:-$HOME/.config/acil/guncelleme-imza.pem}
+acik="$proje/sistem/guncelleme-anahtari.pem"
+case ${1:-} in
+  anahtar)
+    [ ! -e "$ozel" ] || { echo "Anahtar zaten var: $ozel" >&2; exit 1; }
+    mkdir -p "$(dirname "$ozel")"
+    (umask 077; openssl genpkey -algorithm ed25519 -out "$ozel")
+    openssl pkey -in "$ozel" -pubout -out "$acik"
+    echo "Özel anahtar: $ozel (YEDEKLE, kimseyle paylaşma)"
+    echo "Açık anahtar: $acik (projede durur, imaja girer)"
+    exit 0 ;;
+  pi) tur=$1 ;;
+  *) sed -n '2,8p' "$0" >&2; exit 2 ;;
+esac
+[ -r "$ozel" ] || { echo "İmza anahtarı yok: $ozel (yayin/guncelleme-yap anahtar)" >&2; exit 1; }
+# Açık anahtar bu özel anahtarın eşi mi: değilse cihazlar paketi reddeder.
+[ "$(openssl pkey -in "$ozel" -pubout)" = "$(cat "$acik")" ] || { echo "Özel anahtar sistem/guncelleme-anahtari.pem ile eşleşmiyor" >&2; exit 1; }
+cikti=${2:-$proje/.yerel/guncelleme}
+gecici=$(mktemp -d)
+trap 'rm -rf "$gecici"' EXIT
+GUNCELLEME=1 "$proje/sistem/kur.sh" --kok "$gecici/kok" >/dev/null
+# Pip araçlarının (okul, sesli okuma) 64 bit ARM dosyaları: USB'den güncellenen internetsiz cihaz da yeni sürümü kurar.
+# Cihaza kopyalanmazlar (acil/guncelleme.py, WHEELS). İndirmek için pip gerekir: ACIL_PIP_PYTHON ya da projenin .venv'i.
+pip_python=${ACIL_PIP_PYTHON:-$proje/.venv/bin/python}
+PYTHONPATH="$proje" python3 -m acil.araclar tekerlek "$gecici/kok/opt/acil/tekerlek" "$pip_python" >/dev/null
+PYTHONPATH="$proje" python3 -m acil.guncelleme paketle "$gecici/kok" "$cikti" "$tur" "$ozel"

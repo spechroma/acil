@@ -1,0 +1,21 @@
+[Unit]
+Description=A.C.İ.L. paneli (yalnız cihaz ekranı)
+After=network.target srv-acil-icerik.mount
+
+[Service]
+User=acil
+SupplementaryGroups=i2c video
+Environment=ACIL_DEVICE=pi ACIL_DATA=/var/lib/acil ACIL_CONTENT=/srv/acil/icerik LLAMA_SERVER=/opt/acil/bin/llama-server ACIL_GUNCELLEME=https://github.com/spechroma/acil/releases/latest/download
+WorkingDirectory=/opt/acil
+ExecStart=/usr/bin/python3 -m uvicorn --factory acil.app:create_app --host 127.0.0.1 --port 8080 --no-access-log --timeout-graceful-shutdown 5
+StateDirectory=acil
+StateDirectoryMode=0700
+Restart=always
+RestartSec=2
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

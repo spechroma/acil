@@ -1,0 +1,8 @@
+#!/bin/sh
+# Kapanışın en sonunda, diskler ayrıldıktan sonra systemd tarafından çağrılır.
+# UPS HAT (E) bu komuttan 30 saniye sonra Pi'nin gücünü keser. Yeniden başlatmada gönderilmez.
+# Önce 0x2D'deki aygıtın gerçekten UPS HAT (E) olduğuna bakılır (kimlik yazmacı 0x0A): başka kartlarda
+# 1 numaralı I2C hattında başka bir aygıt olabilir, ona komut yazılmamalı.
+[ "$1" = poweroff ] || exit 0
+[ "$(i2cget -y 1 0x2d 0x00 2>/dev/null)" = 0x0a ] && i2cset -y 1 0x2d 0x01 0x55
+exit 0

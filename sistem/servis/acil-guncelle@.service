@@ -1,0 +1,22 @@
+# A.C.İ.L. güncellemesi, root olarak: uygula, geri, kurtar (açılışta), araclar, guvenlik-ac, guvenlik-kapat.
+# Panel yalnız "systemctl start" der (sistem/50-acil.rules); paketi bu servis yeniden doğrular.
+[Unit]
+Description=A.C.İ.L. güncellemesi (%i)
+After=local-fs.target
+# Açılışta yarıda kalmış güncelleme panel başlamadan geri alınır.
+Before=acil-panel.service acil-misafir.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/acil
+Environment=PYTHONPATH=/opt/acil
+ExecStart=/usr/bin/python3 -m acil.guncelleme %i
+StateDirectory=acil-guncelleme
+StateDirectoryMode=0755
+RuntimeDirectory=acil-guncelleme
+RuntimeDirectoryPreserve=yes
+# Araç güncellemesi birkaç GB konteyner imajı indirebilir.
+TimeoutStartSec=5h
+
+[Install]
+WantedBy=multi-user.target

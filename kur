@@ -1,0 +1,22 @@
+#!/bin/sh
+# A.C.İ.L.'i tek komutla kurar. Kartta, SSH ile bağlanınca:
+#   curl -fsSL https://raw.githubusercontent.com/spechroma/acil/main/kur | sudo sh
+# Projeyi /srv/acil/kaynak klasörüne indirir ve kurulum ekranını açar (sistem/uzak-kur).
+# Ekranın adresi ve kodu bu pencerede yazar; kurulumun geri kalanı tarayıcıdan yapılır.
+set -eu
+adres=${ACIL_KAYNAK:-https://github.com/spechroma/acil/archive/refs/heads/main.tar.gz}
+hedef=/srv/acil/kaynak
+
+[ "$(id -u)" = 0 ] || { echo "DURDU: sudo ile çalıştır: curl -fsSL https://raw.githubusercontent.com/spechroma/acil/main/kur | sudo sh" >&2; exit 1; }
+
+echo "A.C.İ.L. indiriliyor..."
+gecici=$(mktemp -d)
+trap 'rm -rf "$gecici"' EXIT
+curl -fsSL "$adres" | tar xz -C "$gecici" --strip-components=1
+[ -f "$gecici/sistem/uzak-kur" ] || { echo "DURDU: indirilen dosya A.C.İ.L. değil" >&2; exit 1; }
+rm -rf "$hedef"
+mkdir -p "$(dirname "$hedef")"
+mv "$gecici" "$hedef"
+chmod 755 "$hedef"
+trap - EXIT
+exec sh "$hedef/sistem/uzak-kur"

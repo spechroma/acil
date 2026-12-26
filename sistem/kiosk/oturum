@@ -1,0 +1,12 @@
+#!/bin/sh
+# Ekran oturumu. Ekran kartı sürücüsü yoksa (sanal makine, "Basit grafik") labwc görüntüyü işlemciyle,
+# pixman ile çizer: llvmpipe ile son kare ekrana yarım gidebiliyor.
+kart=
+for s in /sys/class/drm/card[0-9]/device/driver /sys/class/drm/renderD*/device/driver; do
+  case "$(basename "$(readlink -f "$s")")" in
+    virtio*|simple-framebuffer|simpledrm|bochs*|cirrus*|qxl|vmwgfx|vboxvideo|hyperv_drm|ast|mgag200|driver|"") ;;
+    *) kart=1 ;;
+  esac
+done
+[ "$kart" ] || export WLR_RENDERER=pixman
+exec dbus-run-session labwc

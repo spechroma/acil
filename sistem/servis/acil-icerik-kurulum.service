@@ -1,0 +1,16 @@
+# Panelden içerik ekleme ve çıkarma (acil/icerik.py): kurulum ekranı içerik kipinde, 8070'te, root olarak.
+# Panel kodu /var/lib/acil/icerik-kurulum.env dosyasına yazar ve yalnız "systemctl start" der (sistem/50-acil.rules).
+# Ekran işi bitince içerik bölümünü yeniden salt okunur bağlar; servis başka bir yoldan kapanırsa bunu ExecStopPost yapar.
+[Unit]
+Description=A.C.İ.L. içerik ekleme ve çıkarma
+After=local-fs.target network.target
+
+[Service]
+Type=simple
+EnvironmentFile=/var/lib/acil/icerik-kurulum.env
+Environment=KURULUM_KIP=icerik KURULUM_HEDEF=/srv/acil/icerik KURULUM_VERI=/var/lib/acil KURULUM_SURUMLER=/var/lib/acil/icerik/surumler.json PYTHONPATH=/opt/acil
+WorkingDirectory=/opt/acil
+ExecStart=/usr/bin/python3 -m acil.icerik
+ExecStopPost=-/bin/sh -c 'if findmnt -no OPTIONS /srv/acil/icerik | grep -q "^rw"; then exec /usr/local/sbin/acil-icerik kapat; else systemctl start acil-kiwix acil-panel acil-misafir; fi'
+# Açık unutulan ekran bir gün sonra kapanır; iş sürerken de kesilir, yarım dosya bir dahaki sefere sürer.
+RuntimeMaxSec=1d

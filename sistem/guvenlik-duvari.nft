@@ -1,0 +1,33 @@
+#!/usr/sbin/nft -f
+# Dışarıya (Wi-Fi'ye ve açıksa kablolu ağa) yalnız misafir paneli, kütüphane, içerik ekranı (açıkken) ve kurulumda seçilen araçlar açıktır. Yönetici paneli 127.0.0.1'i dinler.
+flush ruleset
+
+table inet acil {
+	# Araçların noktaları /etc/acil/araclar.nft dosyasından eklenir (acil/araclar.py yazar).
+	set arac_tcp { type inet_service; }
+	set arac_udp { type inet_service; }
+	chain giris {
+		type filter hook input priority filter; policy drop;
+		iif lo accept
+		ct state established,related accept
+		ct state invalid drop
+		icmp type echo-request accept
+		icmpv6 type { echo-request, nd-neighbor-solicit, nd-neighbor-advert, nd-router-advert } accept
+		iifname "wl*" udp dport { 53, 67 } accept
+		iifname "wl*" tcp dport { 53, 8070, 8081, 8090 } accept comment "8070: içerik ekranı, yalnız panel açınca ve kodla"
+		iifname "e*" tcp dport 22 accept comment "eth0, enp3s0; SSH servisi kapalıysa yanıt veren olmaz"
+		tcp dport @arac_tcp accept
+		udp dport @arac_udp accept
+	}
+	chain gecis {
+		type filter hook forward priority filter; policy drop;
+	}
+	chain yonlendir {
+		type nat hook prerouting priority dstnat;
+		iifname "wl*" tcp dport 80 redirect to :8090
+	}
+}
+
+include "/etc/acil/araclar*.nft"
+# Kablolu ağdan erişim (varsayılan açık, panelden kapatılır): /etc/acil/kablolu.nft (acil/ag.py yazar).
+include "/etc/acil/kablolu*.nft"

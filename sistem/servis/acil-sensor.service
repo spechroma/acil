@@ -1,0 +1,23 @@
+# Hava ölçümü ve sarsıntı kaydı (acil/olcum.py): sensörleri okur, /var/lib/acil'e yazar; panel okur.
+# Kurulumda "hava" ya da "sarsinti" seçildiyse açılır (acil/araclar.py).
+[Unit]
+Description=A.C.İ.L. sensörleri (hava, sarsıntı)
+After=local-fs.target srv-acil-icerik.mount
+
+[Service]
+User=acil
+SupplementaryGroups=i2c dialout
+Environment=ACIL_DATA=/var/lib/acil ACIL_CONTENT=/srv/acil/icerik PYTHONPATH=/opt/acil
+WorkingDirectory=/opt/acil
+ExecStart=/usr/bin/python3 -m acil.olcum
+StateDirectory=acil
+StateDirectoryMode=0700
+Restart=always
+RestartSec=10
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

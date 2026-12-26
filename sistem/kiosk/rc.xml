@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<labwc_config>
+  <core><decoration>server</decoration></core>
+  <windowRules><windowRule identifier="*" serverDecoration="no"><action name="Maximize"/></windowRule></windowRules>
+  <!-- Kendi bölümlerimiz olduğundan varsayılan kısayollar ve boş alana dokununca açılan menü yüklenmez. -->
+  <keyboard><keybind key="A-F4"><action name="None"/></keybind></keyboard>
+  <mouse><context name="Client"><mousebind button="Left" action="Press"><action name="Focus"/><action name="Raise"/></mousebind></context></mouse>
+</labwc_config>

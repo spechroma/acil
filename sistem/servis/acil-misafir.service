@@ -1,0 +1,18 @@
+[Unit]
+Description=A.C.İ.L. misafir paneli (Wi-Fi ile bağlanan telefonlar)
+After=network.target srv-acil-icerik.mount
+
+[Service]
+DynamicUser=yes
+# Notların bulunduğu klasör bu servise hiç görünmez.
+InaccessiblePaths=-/var/lib/acil
+Environment=ACIL_CONTENT=/srv/acil/icerik
+WorkingDirectory=/opt/acil
+ExecStart=/usr/bin/python3 -m uvicorn --factory acil.app:create_guest_app --host 0.0.0.0 --port 8090 --no-access-log --timeout-graceful-shutdown 5
+Restart=always
+RestartSec=2
+ProtectHome=yes
+PrivateDevices=yes
+
+[Install]
+WantedBy=multi-user.target

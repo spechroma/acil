@@ -1,0 +1,34 @@
+#!/bin/sh
+# Her cihaza ayrı telefon ağı (Wi-Fi adı ve parolası) üretir. Yeniden kurulumda korunur. [HEP_ACIK=1] wifi-kur [KÖK KLASÖR]
+# Parola içerik klasöründe durmaz: misafir servisi orayı okur.
+set -eu
+kok="${1:-}"
+ayar="$kok/var/lib/acil/wifi.json"
+mkdir -p "$(dirname "$ayar")"
+wifi=$(AYAR="$ayar" python3 - <<'PY'
+import json, os, secrets
+path = os.environ["AYAR"]
+try:
+    with open(path, encoding="utf-8") as f:
+        wifi = json.load(f)
+except FileNotFoundError:
+    letters = "abcdefghjkmnpqrstuvwxyz23456789"  # karışan harfler yok: i, l, o, 0, 1
+    pick = lambda n: "".join(secrets.choice(letters) for _ in range(n))
+    wifi = {"ad": "ACIL-" + pick(4), "parola": pick(10)}
+    with open(path + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(wifi, f)
+    os.replace(path + ".tmp", path)
+print(wifi["ad"], wifi["parola"])
+PY
+)
+ag="$kok/etc/NetworkManager/system-connections/acil-erisim.nmconnection"
+mkdir -p "$(dirname "$ag")"
+# Arabirim adı yazılmaz: Pi'de wlan0, bilgisayarlarda wlp2s0 gibi değişir.
+# Ekransız cihazda ağ hep açıktır (HEP_ACIK=1): telefonlar cihaza başka yoldan ulaşamaz. Ekranlıda panelden açılır.
+[ -n "${HEP_ACIK:-}" ] && otomatik=yes || otomatik=no
+(umask 077; nmcli --offline connection add type wifi con-name acil-erisim autoconnect $otomatik ssid "${wifi% *}" \
+  802-11-wireless.mode ap 802-11-wireless.band bg 802-11-wireless.channel 6 \
+  wifi-sec.key-mgmt wpa-psk wifi-sec.proto rsn wifi-sec.psk "${wifi#* }" \
+  ipv4.method shared ipv4.addresses 10.42.0.1/24 ipv6.method disabled > "$ag")
+chmod 600 "$ag"
+echo "$wifi"

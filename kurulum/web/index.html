@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A.C.İ.L.</title>
+<link rel="icon" href="isaret.svg" type="image/svg+xml">
+<link rel="stylesheet" href="kurulum.css">
+</head>
+<body>
+<header>
+  <a id="logo" href="#basla"><img src="isaret.svg" alt="" width="32" height="32">A.C.İ.L.</a>
+  <ol id="steps" hidden></ol>
+  <div id="lang" role="group" aria-label="Dil / Language"><button data-dil="tr" lang="tr">Türkçe</button><button data-dil="en" lang="en">English</button></div>
+</header>
+<div id="body">
+  <main id="page" tabindex="-1"></main>
+  <details id="need" aria-live="polite" hidden></details>
+</div>
+<footer id="foot" hidden>
+  <div id="storage">
+    <div id="bar" role="img"></div>
+    <p><b id="chosen"></b> <span id="free"></span></p>
+  </div>
+  <button id="back"></button>
+  <button id="next" class="primary"></button>
+</footer>
+<noscript>Kurulum ekranı için tarayıcıda JavaScript açık olmalı. / Setup needs JavaScript.</noscript>
+<script type="module" src="kurulum.js"></script>
+</body>
+</html>

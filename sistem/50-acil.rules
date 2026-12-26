@@ -1,0 +1,18 @@
+// Panel kullanıcısı yalnız Wi-Fi'yi açıp kapatabilir, cihazı kapatabilir, takılan USB belleği bağlayabilir
+// ve güncelleme servisini, içerik ekranını (acil-icerik-kurulum.service) ve kablolu ağ erişimi servisini başlatabilir.
+// Güncellemeyi kendisi kuramaz: yalnız root servisini başlatır, paketi o servis yeniden doğrular.
+polkit.addRule(function (action, subject) {
+    var allowed = [
+        "org.freedesktop.NetworkManager.network-control",
+        "org.freedesktop.NetworkManager.enable-disable-wifi",
+        "org.freedesktop.NetworkManager.wifi.share.protected",
+        "org.freedesktop.login1.power-off",
+        "org.freedesktop.login1.power-off-multiple-sessions",
+        "org.freedesktop.udisks2.filesystem-mount",
+        "org.freedesktop.udisks2.filesystem-mount-other-seat"
+    ];
+    if (subject.user == "acil" && allowed.indexOf(action.id) >= 0) return polkit.Result.YES;
+    var updates = ["uygula", "geri", "araclar", "guvenlik-ac", "guvenlik-kapat"].map(function (job) { return "acil-guncelle@" + job + ".service"; });
+    if (subject.user == "acil" && action.id == "org.freedesktop.systemd1.manage-units" &&
+        updates.concat(["acil-icerik-kurulum.service", "acil-ag@kablolu-ac.service", "acil-ag@kablolu-kapat.service"]).indexOf(action.lookup("unit")) >= 0 && action.lookup("verb") == "start") return polkit.Result.YES;
+});

@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A.C.İ.L.</title>
+<link rel="icon" href="isaret.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header id="bar">
+  <button id="home" hidden>‹ Ana menü</button>
+  <span id="clock"></span>
+  <span id="net" hidden>Wi-Fi açık</span>
+  <button id="battery" hidden aria-label="Pil durumu">
+    <span id="battery-text"></span>
+    <span class="cell"><i id="battery-fill"></i></span>
+  </button>
+</header>
+<p id="notice" role="status" hidden></p>
+
+<main>
+  <section id="view-home">
+    <form id="search">
+      <input name="q" type="search" placeholder="Kütüphanede ara" aria-label="Kütüphanede ara" autocomplete="off">
+      <button class="primary">Ara</button>
+    </form>
+    <nav>
+      <a href="#guide"><b>Acil rehber</b><small>İlk yardım ve afet, adım adım</small></a>
+      <a href="#kiwix"><b>Kütüphane</b><small>Wikipedia, tıp, onarım</small></a>
+      <a href="#map"><b>Harita</b><small>Yer arama, toplanma alanları</small></a>
+      <a href="#kayit" id="kayit-link" hidden><b>Kayıtlar</b><small>Yaralı, kayıp ve güvende olanlar</small></a>
+      <a href="#pano" id="pano-link" hidden><b>Duyuru panosu</b><small>Ağdaki herkes okur ve yazar</small></a>
+      <a href="#hava" id="hava-link" hidden><b>Hava</b><small>Sıcaklık, nem, basınç, toz</small></a>
+      <a href="#sarsinti" id="sarsinti-link" hidden><b>Sarsıntı kaydı</b><small>İvmeölçerin kaydettikleri</small></a>
+      <a href="#sohbet" id="sohbet-link" hidden><b>Yerel sohbet</b><small>İnternetsiz yazışma, özel mesaj</small></a>
+      <a href="#notes" data-private><b>Notlar</b><small>Cihazda saklanır</small></a>
+      <a href="#ai" data-private><b>Yapay zekâ</b><small>Kütüphaneye soru sor</small></a>
+      <a href="#tools" id="tools-link" hidden><b>Araçlar</b><small>Kurulumda seçilen uygulamalar</small></a>
+      <a href="#system" data-private><b>Sistem</b><small>Pil, Wi-Fi, kapatma</small></a>
+    </nav>
+    <p class="foot"><a href="#licenses">Kaynaklar ve lisanslar</a> <button id="lang"></button> <button id="yonetici-gir" hidden>Yönetici girişi</button><button id="yonetici-cik" hidden>Yönetici çıkışı</button></p>
+  </section>
+
+  <section id="view-licenses" hidden>
+    <div id="license-list"></div>
+    <div id="license-text" hidden><button id="license-back">‹ Kaynaklar ve lisanslar</button><pre></pre></div>
+  </section>
+
+  <section id="view-guide" hidden>
+    <p class="draft" hidden>Taslak: uzman onayı bekliyor.</p>
+    <p class="kaynakli">Bu rehber resmî kaynaklardan derlenmiştir, uzman onayından geçmemiştir. Her maddenin kaynağı altında yazar.</p>
+    <p id="guide-lang" hidden>Rehber şimdilik yalnız Türkçe.</p>
+    <div id="guide-list"></div>
+    <div id="guide-entry" hidden><div class="row"><button id="guide-back">‹ Rehber</button><button id="guide-sesli" class="sesli" aria-pressed="false" hidden>Sesli oku</button></div><article></article></div>
+  </section>
+
+  <section id="view-kiwix" hidden>
+    <div id="kiwix-bar" class="row" hidden><button id="kiwix-geri">‹ Sonuçlar</button><button id="kiwix-sesli" class="sesli" aria-pressed="false" hidden>Sesli oku</button></div>
+    <div id="kiwix-sonuclar" hidden><h1></h1><ul></ul><p id="kiwix-bos" hidden>Kütüphanede bu aramaya uyan madde yok. Başka sözcüklerle dene.</p></div>
+    <iframe id="kiwix-frame" title="Kütüphane" sandbox="allow-scripts allow-same-origin allow-forms allow-modals" hidden></iframe>
+    <div id="kiwix-off" class="empty" hidden>
+      <h1>Kütüphane çalışmıyor</h1>
+      <p>Kiwix servisi yanıt vermiyor.</p>
+      <button id="kiwix-retry">Yeniden dene</button>
+    </div>
+  </section>
+
+  <section id="view-map" hidden>
+    <div id="map"></div>
+    <form id="place-search">
+      <input name="q" type="search" placeholder="İl, ilçe, mahalle, sokak" aria-label="Yer ara" autocomplete="off">
+      <ul id="place-results" hidden></ul>
+    </form>
+    <div id="map-tools">
+      <button id="assembly" aria-pressed="true">Toplanma alanları</button>
+      <button id="my-points" data-private>Noktalarım</button>
+      <button id="locate" hidden>Konumum</button>
+    </div>
+    <p id="assembly-note">Liste tam olmayabilir. Yerel tabelaları ve duyuruları izle.</p>
+    <div id="picker" hidden>
+      <span id="crosshair" aria-hidden="true"></span>
+      <div>
+        <p>Haritayı kaydır, noktayı işaretin altına getir.</p>
+        <button id="pick-cancel">Vazgeç</button><button id="pick-ok" class="primary">Burası</button>
+      </div>
+    </div>
+    <div id="map-off" class="empty" hidden><h1>Harita açılamadı</h1><p id="map-error"></p></div>
+  </section>
+
+  <section id="view-ai" hidden>
+    <form id="ask">
+      <textarea name="question" required minlength="2" maxlength="500" rows="3" placeholder="Örnek: Dere suyunu nasıl içilebilir yaparım?" aria-label="Sorun"></textarea>
+      <div class="row"><small>Özet yanılabilir, kaynağı oku. Acil durumda 112'yi ara.</small><button class="primary">Sor</button></div>
+    </form>
+    <p id="ask-state" role="status" hidden></p>
+    <p id="ask-critical" hidden><strong>Hayati tehlike varsa 112'yi ara.</strong> Bu konuda özet hazırlanmaz; aşağıdaki metin kütüphaneden olduğu gibi alındı.</p>
+    <div id="answer-guide" hidden><p class="draft" hidden>Taslak: uzman onayı bekliyor.</p><p class="kaynakli">Bu rehber resmî kaynaklardan derlenmiştir, uzman onayından geçmemiştir. Her maddenin kaynağı altında yazar.</p><div></div></div>
+    <div id="answer-sources" hidden><h2>Kütüphanede yazan</h2><ul></ul></div>
+    <div id="answer-box" hidden><h2>Yapay zekâ özeti</h2><div id="answer"></div><p id="answer-check" hidden></p><small>Yapay zekâ yanılabilir. Karar vermeden önce yukarıdaki kaynak metni oku.</small></div>
+  </section>
+
+  <section id="view-notes" hidden>
+    <div id="notes-list">
+      <div class="row"><h1>Notlar</h1><button id="note-new" class="primary">Yeni not</button></div>
+      <ul></ul>
+      <p id="notes-empty" hidden>Henüz not yok.</p>
+    </div>
+    <div id="note-edit" hidden>
+      <div class="row">
+        <button id="note-back">‹ Notlar</button>
+        <span id="note-state" role="status"></span>
+        <button id="note-delete">Sil</button>
+      </div>
+      <textarea aria-label="Not" placeholder="Yazmaya başla"></textarea>
+    </div>
+  </section>
+
+  <section id="view-kayit" hidden>
+    <div id="kayit-giris" hidden>
+      <h1>Kayıtlar</h1>
+      <p>Yaralı ve kayıp kayıtları parolayla korunuyor. Parolayı cihazın başındaki kişiden iste.</p>
+      <form id="kayit-giris-form" class="row">
+        <input name="parola" inputmode="numeric" autocomplete="off" maxlength="20" required placeholder="Parola" aria-label="Parola">
+        <button class="primary">Gir</button>
+      </form>
+    </div>
+    <div id="kayit-liste" hidden>
+      <div class="row"><h1>Kayıtlar</h1><button id="kayit-yeni" class="primary">Yeni kayıt</button></div>
+      <input id="kayit-ara" type="search" placeholder="Ad, yer ya da açıklama ara" aria-label="Kayıtlarda ara" autocomplete="off">
+      <div id="kayit-filtre" class="diller"></div>
+      <ul></ul>
+      <p id="kayit-bos" hidden></p>
+      <div id="kayit-ayar" class="setting" data-private>
+        <b>Telefonlarla paylaşım</b>
+        <div class="pair three">
+          <button data-paylasim="kapali" aria-pressed="false">Paylaşma</button>
+          <button data-paylasim="parolali" aria-pressed="false">Parolayla</button>
+          <button data-paylasim="acik" aria-pressed="false">Parolasız</button>
+        </div>
+        <small id="kayit-paylasim-not"></small>
+        <div id="kayit-parola" class="row" hidden><span>Parola <b></b></span><button id="kayit-parola-yeni">Yeni parola</button></div>
+        <div class="aktar"><b>USB belleğe aktar</b><small>Yetkililere teslim için tablo dosyası (CSV). Dosya şifresizdir, belleği bulan kişilerin bilgilerini okuyabilir.</small>
+          <button id="kayit-aktar">USB belleğe aktar</button></div>
+        <button id="kayit-hepsini-sil" class="danger">Bütün kayıtları sil</button>
+      </div>
+      <small class="kayit-uyari">Kişisel bilgi içerir. Kayıtlar yalnız bu cihazda tutulur; gerekenden fazlasını yazma.</small>
+    </div>
+    <form id="kayit-form" hidden>
+      <div class="row"><button type="button" id="kayit-geri">‹ Kayıtlar</button><button type="button" id="kayit-sil" class="danger">Sil</button></div>
+      <label>Ad soyad <input name="ad" required maxlength="100" autocomplete="off"></label>
+      <fieldset id="kayit-durum"><legend>Durum</legend></fieldset>
+      <label>Yaş <input name="yas" maxlength="20" autocomplete="off" placeholder="Bilinmiyorsa tahmin"></label>
+      <label>Nerede <input name="konum" maxlength="200" autocomplete="off" placeholder="Bulunduğu ya da en son görüldüğü yer"></label>
+      <label>Açıklama <textarea name="aciklama" maxlength="2000" rows="4" placeholder="Yaralanma, giysi, ayırt edici özellik"></textarea></label>
+      <label>Yakını ya da iletişim <input name="iletisim" maxlength="200" autocomplete="off"></label>
+      <label>Kaydı yapan <input name="bildiren" maxlength="100" autocomplete="off"></label>
+      <small id="kayit-zaman"></small>
+      <button class="primary">Kaydet</button>
+    </form>
+  </section>
+
+  <section id="view-pano" hidden>
+    <div class="row"><h1>Duyuru panosu</h1><button id="pano-temizle" class="danger" data-private>Panoyu temizle</button></div>
+    <form id="pano-yaz">
+      <input name="ad" maxlength="40" required placeholder="Takma adın" aria-label="Takma adın" autocomplete="off">
+      <textarea name="metin" maxlength="1000" required rows="3" placeholder="Duyurunu ya da notunu yaz" aria-label="Mesaj"></textarea>
+      <div class="row"><small>Wi-Fi ağına bağlanan herkes okur. Telefon numarası gibi kişisel bilgi yazmadan önce düşün.</small><button class="primary">Gönder</button></div>
+    </form>
+    <ul id="pano-liste"></ul>
+    <p id="pano-bos" hidden>Henüz mesaj yok.</p>
+  </section>
+
+  <section id="view-hava" hidden>
+    <div class="row"><h1>Hava</h1>
+      <div class="pair three" id="hava-aralik"><button data-gun="1" aria-pressed="true">1 gün</button><button data-gun="7" aria-pressed="false">7 gün</button><button data-gun="30" aria-pressed="false">30 gün</button></div></div>
+    <p id="hava-uyari" class="uyari" hidden></p>
+    <dl id="hava-simdi"></dl>
+    <div id="hava-grafik"></div>
+    <small id="hava-sensor"></small>
+    <small>Basınç cihazın bulunduğu yükseklikteki değerdir; hava durumu sunucularının deniz seviyesine çevrilmiş değerinden düşüktür. Sensör kutunun içinde ısınırsa sıcaklık yüksek görünür. Toz için hava kalitesi dilimleri 24 saatlik ortalamaya göredir.</small>
+  </section>
+
+  <section id="view-sarsinti" hidden>
+    <div class="row"><h1>Sarsıntı kaydı</h1><button id="sarsinti-temizle" class="danger">Kayıtları sil</button></div>
+    <p class="uyari">Erken uyarı vermez: cihaz sarsıntıyı ancak kendisi sallanınca kaydeder. Deprem bilgisini AFAD ve Kandilli'den al.</p>
+    <small id="sarsinti-sensor"></small>
+    <small>Doğru kayıt için cihazı sabit bir zemine koy. Şiddet tek sensörle yaklaşık olarak hesaplanır; resmî ölçüm değildir.</small>
+    <button id="sarsinti-deneme" hidden>Sahte sarsıntı (geliştirme)</button>
+    <div id="sarsinti-dalga" hidden></div>
+    <ul id="sarsinti-liste" class="liste"></ul>
+    <p id="sarsinti-bos" hidden>Henüz kayıt yok.</p>
+  </section>
+
+  <section id="view-sohbet" hidden>
+    <form id="sohbet-katil" hidden>
+      <h1>Yerel sohbet</h1>
+      <p>Wi-Fi ağındaki telefonlarla internetsiz yazış. Başlamak için bir takma ad seç.</p>
+      <div class="row"><input name="ad" maxlength="40" required placeholder="Takma adın" aria-label="Takma adın" autocomplete="off"><button class="primary">Katıl</button></div>
+    </form>
+    <div id="sohbet-oda" hidden>
+      <div class="row"><h1>Yerel sohbet</h1><button id="sohbet-temizle" class="danger" data-private>Sohbeti temizle</button></div>
+      <div id="sohbet-kisiler" class="diller"></div>
+      <small id="sohbet-ozel-not" hidden>Özel mesajı yalnız sen ve karşındaki kişi görürsünüz. Mesajlar cihazda saklandığı için cihaza erişimi olan biri teknik olarak okuyabilir.</small>
+      <ul id="sohbet-mesajlar"></ul>
+      <p id="sohbet-bos" hidden></p>
+      <form id="sohbet-yaz">
+        <textarea name="metin" rows="2" maxlength="2000" required aria-label="Mesaj"></textarea>
+        <button class="primary">Gönder</button>
+      </form>
+      <div class="row sohbet-alt"><small id="sohbet-ben"></small><button id="sohbet-ad">Adını değiştir</button></div>
+    </div>
+  </section>
+
+  <section id="view-tools" hidden>
+    <h1>Araçlar</h1>
+    <ul id="tools-list"></ul>
+    <p id="tools-cog" class="muted" hidden>Bu ekranda araç sayfaları açılmaz. Telefondan ya da bilgisayardan aşağıdaki adresle aç.</p>
+  </section>
+
+  <section id="view-system" hidden>
+    <h1>Sistem</h1>
+    <dl id="battery-details"></dl>
+    <div class="row setting">
+      <div><b>Telefon erişimi</b><small>Wi-Fi ağı açar. Telefonlar kütüphane ve haritayı görür, notları göremez. Pil tüketimini artırır.</small></div>
+      <button id="hotspot" role="switch" aria-checked="false" aria-label="Telefon erişimi"></button>
+    </div>
+    <dl id="network" hidden></dl>
+    <div class="row setting">
+      <div><b>Kablolu ağdan erişim</b><small id="kablolu-durum">Cihaz modeme kabloyla bağlıysa o ağdaki telefon ve bilgisayarlar da kütüphane ve haritayı açar, notları göremez.</small><small id="kablolu-adres" hidden></small></div>
+      <button id="kablolu" role="switch" aria-checked="false" aria-label="Kablolu ağdan erişim"></button>
+    </div>
+    <div id="yonetim" class="setting">
+      <b>Telefondan yönetim</b><small id="yonetim-durum"></small>
+      <form id="yonetim-form" class="pair"><input id="yonetim-parola" type="password" autocomplete="new-password" minlength="8" maxlength="100" required aria-label="Yeni yönetici parolası" placeholder="Yeni parola"><button class="primary">Kaydet</button></form>
+    </div>
+    <label id="brightness" class="setting" hidden>Parlaklık <input type="range" min="10" max="100" step="5"></label>
+    <div id="icerik" class="setting">
+      <b>İçerik</b><small id="icerik-ozet"></small>
+      <ul id="icerik-liste"></ul>
+      <div id="icerik-yeni" hidden>
+        <p>Yeni sürümler:</p>
+        <ul id="icerik-yeni-liste"></ul>
+        <button id="icerik-guncelle" class="primary">Güncelle</button>
+      </div>
+      <p id="icerik-kopya" hidden></p>
+      <div class="dugmeler">
+        <button id="icerik-ekle">İçerik ekle veya çıkar</button>
+        <button id="icerik-usb">USB bellekten ekle</button>
+        <button id="icerik-denetle">Yeni sürümleri denetle</button>
+        <button id="icerik-kopyala">USB belleğe kopyala</button>
+      </div>
+    </div>
+    <div class="setting">
+      <b>Yedekleme</b><small>Notların ve noktaların USB belleğe kopyalanır. Dosya şifresizdir, belleği bulan okuyabilir.</small>
+      <div class="pair"><button id="backup">USB belleğe yedekle</button><button id="restore">Yedekten geri yükle</button></div>
+    </div>
+    <div id="guncelleme" class="setting">
+      <b>Güncelleme</b><small id="guncelleme-surum"></small>
+      <div id="guncelleme-bulunan" hidden>
+        <p id="guncelleme-baslik"></p>
+        <p id="guncelleme-notlar"></p>
+        <small id="guncelleme-eksik" hidden>Bu güncelleme yeni sistem paketleri ister. Kurarken cihaz internete bağlı olmalı.</small>
+        <div class="pair"><button id="guncelleme-kur" class="primary">Kur</button><button id="guncelleme-vazgec">Vazgeç</button></div>
+      </div>
+      <div id="guncelleme-araclar" hidden>
+        <p>Araçların yeni sürümü var:</p>
+        <ul id="guncelleme-araclar-liste"></ul>
+        <small>İnternet gerekebilir. Güncellenemeyen araç eski sürümüyle çalışmaya devam eder.</small>
+        <button id="guncelleme-araclar-kur">Araçları güncelle</button>
+      </div>
+      <p id="guncelleme-is" hidden></p>
+      <div class="dugmeler">
+        <button id="guncelleme-denetle" hidden>İnternetten denetle</button>
+        <button id="guncelleme-usb">USB bellekten güncelle</button>
+        <button id="guncelleme-kopyala" hidden>USB belleğe kopyala</button>
+        <button id="guncelleme-geri" hidden></button>
+      </div>
+    </div>
+    <div class="row setting">
+      <div><b>Güvenlik güncellemeleri</b><small>İnternet varken Debian'ın güvenlik düzeltmeleri kendiliğinden kurulur. Cihaz kendiliğinden yeniden başlamaz.</small><small id="yeniden-baslat" hidden>Kurulan düzeltmelerin bir kısmı cihaz kapatılıp açılınca etkin olur.</small></div>
+      <button id="guvenlik" role="switch" aria-checked="false" aria-label="Güvenlik güncellemeleri"></button>
+    </div>
+    <button id="poweroff" class="danger">Kapat</button>
+    <fieldset id="dev" hidden>
+      <legend>Geliştirme: sahte pil</legend>
+      <label>Doluluk <input id="dev-percent" type="range" min="0" max="100"></label>
+      <label><input id="dev-plugged" type="checkbox"> Şarja takılı</label>
+    </fieldset>
+  </section>
+</main>
+
+<dialog id="critical">
+  <h1>Pil bitiyor</h1>
+  <p id="countdown"></p>
+  <p>Şarja takarsan kapanma iptal edilir. Açık not otomatik kaydedilir.</p>
+</dialog>
+<dialog id="off"><h1>Cihaz kapatıldı</h1><p>Benzetim: masaüstünde gerçek kapatma yapılmaz.</p><button>Devam et</button></dialog>
+<dialog id="points">
+  <div class="row"><h1>Noktalarım</h1><button id="points-close">Kapat</button></div>
+  <ul></ul>
+  <p id="points-empty" hidden>Henüz nokta yok. Aile buluşma yerini ekleyerek başla.</p>
+  <button id="point-new" class="primary">Yeni nokta ekle</button>
+</dialog>
+<dialog id="point-edit">
+  <form>
+    <label>Ad <input name="name" required maxlength="100" autocomplete="off"></label>
+    <label>Tür <select name="kind"></select></label>
+    <div class="row"><button type="button" id="point-cancel">Vazgeç</button><button class="primary">Kaydet</button></div>
+    <div class="row" id="point-more"><button type="button" id="point-move">Yerini değiştir</button><button type="button" id="point-delete" class="danger">Sil</button></div>
+  </form>
+</dialog>
+<dialog id="backups">
+  <div class="row"><h1>Yedekler</h1><button id="backups-close">Kapat</button></div>
+  <p>Yalnız eksik notlar ve noktalar eklenir, cihazdakiler silinmez.</p>
+  <ul></ul>
+  <p id="backups-empty" hidden>Bu bellekte yedek yok.</p>
+</dialog>
+<dialog id="yonetici-pencere">
+  <h1>Yönetici girişi</h1>
+  <p>Cihazın bütün ayarları açılır. Parolayı kurulumu yapan kişi belirledi.</p>
+  <form id="yonetici-form"><input id="yonetici-parola" type="password" autocomplete="current-password" maxlength="100" required aria-label="Yönetici parolası">
+    <p id="yonetici-hata" class="bad" hidden></p>
+    <div class="row"><button type="button" id="yonetici-vazgec">Vazgeç</button><button class="primary">Giriş</button></div></form>
+</dialog>
+<dialog id="confirm">
+  <p></p>
+  <form method="dialog" class="row"><button value="no">Vazgeç</button><button value="yes" class="danger"></button></form>
+</dialog>
+<script src="dil.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

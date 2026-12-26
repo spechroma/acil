@@ -1,0 +1,233 @@
+"use strict";
+// Panelin dili. Metinler kodda Türkçe durur, İngilizceleri buradadır. Dil değişince sayfa yeniden açılır.
+window.Dil = (() => {
+  const EN = {
+    // Hava ve sarsıntı
+    "1 gün": "1 day", "7 gün": "7 days", "30 gün": "30 days", "Basınç": "Pressure", "Nem": "Humidity", "Sıcaklık": "Temperature", "Hava": "Weather", "Basınç cihazın bulunduğu yükseklikteki değerdir; hava durumu sunucularının deniz seviyesine çevrilmiş değerinden düşüktür. Sensör kutunun içinde ısınırsa sıcaklık yüksek görünür. Toz için hava kalitesi dilimleri 24 saatlik ortalamaya göredir.": "Pressure is measured at the device's altitude, so it is lower than the sea-level value in weather reports. If the sensor warms up inside the case, the temperature reads high. Air quality bands for dust are based on the 24-hour average.", "Basınç son 3 saatte {n} hPa düştü: hava bozabilir, fırtına ve kuvvetli yağış olabilir.": "Pressure fell {n} hPa in the last 3 hours: the weather may turn, with storms and heavy rain possible.", "Basınç, son 3 saat": "Pressure, last 3 hours", "Bütün sarsıntı kayıtları silinsin mi?": "Delete all shake records?", "Doğru kayıt için cihazı sabit bir zemine koy. Şiddet tek sensörle yaklaşık olarak hesaplanır; resmî ölçüm değildir.": "For accurate records, put the device on a solid floor. Intensity is estimated from a single sensor; it is not an official measurement.", "Erken uyarı vermez: cihaz sarsıntıyı ancak kendisi sallanınca kaydeder. Deprem bilgisini AFAD ve Kandilli'den al.": "It does not give early warning: the device records shaking only once it is shaking itself. Get earthquake information from AFAD and Kandilli.", "Hava kalitesi (24 saat)": "Air quality (24 hours)", "Hava ölçümleri okunamadı.": "Weather readings could not be loaded.", "Henüz yeterli ölçüm yok.": "Not enough readings yet.", "Kayıtlar silinemedi.": "The records could not be deleted.", "Kayıtları sil": "Delete records", "Sahte sarsıntı (geliştirme)": "Fake shake (development)", "Sahte sarsıntı başladı; birkaç saniye sonra listede görünür.": "Fake shake started; it will appear in the list in a few seconds.", "Sarsıntı kaydı": "Shake recorder", "Sarsıntı kayıtları okunamadı.": "Shake records could not be loaded.", "Sarsıntı: {z}": "Shake: {z}", "Sensör bulunamadı. BME280 ya da toz sensörünü takınca bir dakika içinde bulunur.": "No sensor found. Connect a BME280 or a dust sensor and it will be found within a minute.", "Sensör: {n}": "Sensor: {n}", "Sıcaklık, nem, basınç, toz": "Temperature, humidity, pressure, dust", "en düşük": "lowest", "en yüksek": "highest", "{s} sn, en yüksek ivme {a} m/s² ({g} g)": "{s} s, peak acceleration {a} m/s² ({g} g)", "İvmeölçer bulunamadı. ADXL345, ADXL355 ya da MPU6050 takınca bir dakika içinde bulunur.": "No accelerometer found. Connect an ADXL345, ADXL355 or MPU6050 and it will be found within a minute.", "İvmeölçerin kaydettikleri": "What the accelerometer recorded", "Hissedilmez": "Not felt", "Zayıf": "Weak", "Hafif": "Light", "Orta": "Moderate", "Güçlü": "Strong", "Çok güçlü": "Very strong", "Şiddetli": "Severe", "Yıkıcı": "Violent", "İyi": "Good", "Hassas kişiler için sağlıksız": "Unhealthy for sensitive groups", "Sağlıksız": "Unhealthy", "Çok sağlıksız": "Very unhealthy", "Tehlikeli": "Hazardous", "Yalnız geliştirme kipinde": "Development mode only", "Bu araç kurulu değil": "This tool is not installed",
+    // Kablolu ağ
+    "Kablolu ağdan erişim": "Wired network access", "Erişimi kapat": "Turn off access", "Cihaz modeme kabloyla bağlıysa o ağdaki telefon ve bilgisayarlar da kütüphane ve haritayı açar, notları göremez.": "If the device is connected to a router by cable, phones and computers on that network can also use the library and map. They cannot see your notes.", "Adres: {n}": "Address: {n}", "Kablo takılı değil.": "No cable is connected.", "Bu cihaza kablolu ağdan bağlıysan bağlantın kesilir. Kapatılsın mı?": "If you are connected to this device over the wired network, you will lose the connection. Turn it off?",
+    // İçerik yönetimi
+    "İçerik ekle veya çıkar": "Add or remove content", "Güncelle": "Update", "Yeni sürümler:": "New versions:", "USB bellekten ekle": "Add from USB stick", "Yeni sürümleri denetle": "Check for new versions", "{n} GB": "{n} GB", "{n} içerik, {a}.": "{n} items, {a}.", "Boş yer: {n}.": "Free space: {n}.", "USB belleğe kopyalanıyor: {a} / {b}. Belleği çıkarma.": "Copying to the USB stick: {a} / {b}. Do not remove the stick.", "İçerik USB belleğe kopyalandı. Belleği çıkarabilirsin; başka bir cihaz “USB bellekten ekle” ile alır.": "The content was copied to the USB stick. You can remove it now. Another device can take it with “Add from USB stick”.", "İçerik bilgisi okunamadı.": "The content information could not be read.", "İçerik ekranı açılıyor.": "Opening the content screen.", "İçerik ekranı açılamadı.": "The content screen could not open.", "İçerik güncel.": "The content is up to date.", "Kopyalama sürüyor": "Copying is in progress", "Kiwix sunucusuna ulaşılamadı. İnternet bağlantısını denetle": "Could not reach the Kiwix server. Check the internet connection", "Kopyalanacak içerik yok": "There is no content to copy", "USB bellek FAT32 biçimli: 4 GB'tan büyük dosya sığmaz. exFAT biçimli bellek kullan": "The USB stick is FAT32, which cannot hold files over 4 GB. Use an exFAT stick",
+    // Sayfa
+    "‹ Ana menü": "‹ Home", "Wi-Fi açık": "Wi-Fi on", "Pil durumu": "Battery status",
+    "Kütüphanede ara": "Search the library", "Ara": "Search",
+    "Acil rehber": "Emergency guide", "İlk yardım ve afet, adım adım": "First aid and disasters, step by step",
+    "Kütüphane": "Library", "Wikipedia, tıp, onarım": "Wikipedia, medicine, repair",
+    "Harita": "Map", "Yer arama, toplanma alanları": "Place search, assembly areas",
+    "Notlar": "Notes", "Cihazda saklanır": "Kept on the device",
+    "Yapay zekâ": "AI", "Kütüphaneye soru sor": "Ask your library",
+    "Sistem": "System", "Pil, Wi-Fi, kapatma": "Battery, Wi-Fi, shut down",
+    "Kaynaklar ve lisanslar": "Sources and licenses", "‹ Kaynaklar ve lisanslar": "‹ Sources and licenses",
+    "Taslak: uzman onayı bekliyor.": "Draft: waiting for expert approval.", "Bu rehber resmî kaynaklardan derlenmiştir, uzman onayından geçmemiştir. Her maddenin kaynağı altında yazar.": "This guide was compiled from official sources and has not been reviewed by an expert. Each item lists its sources.",
+    "Rehber şimdilik yalnız Türkçe.": "For now, the guide is available only in Turkish.",
+    "‹ Rehber": "‹ Guide", "Kütüphane çalışmıyor": "The library is not running", "Kiwix servisi yanıt vermiyor.": "The Kiwix service does not respond.", "Yeniden dene": "Try again",
+    "İl, ilçe, mahalle, sokak": "City, town or place", "Yer ara": "Find a place", "Toplanma alanları": "Assembly areas", "Noktalarım": "My places", "Konumum": "My location",
+    "Liste tam olmayabilir. Yerel tabelaları ve duyuruları izle.": "The list may be incomplete. Follow local signs and announcements.",
+    "Haritayı kaydır, noktayı işaretin altına getir.": "Move the map until the place is under the marker.", "Vazgeç": "Cancel", "Burası": "Here", "Harita açılamadı": "The map could not open",
+    "Örnek: Dere suyunu nasıl içilebilir yaparım?": "Example: How do I make stream water safe to drink?", "Sorun": "Your question", "Sor": "Ask",
+    "Özet yanılabilir, kaynağı oku. Acil durumda 112'yi ara.": "The summary can be wrong, so read the source. In an emergency, call 112 or your local emergency number.",
+    "Hayati tehlike varsa 112'yi ara.": "If a life is in danger, call 112 or your local emergency number.",
+    "Bu konuda özet hazırlanmaz; aşağıdaki metin kütüphaneden olduğu gibi alındı.": "This topic gets no summary. The text below is quoted directly from the library.",
+    "Kütüphanede yazan": "What the library says", "Yapay zekâ özeti": "AI summary",
+    "Yeni not": "New note", "Henüz not yok.": "No notes yet.", "‹ Notlar": "‹ Notes", "Sil": "Delete", "Not": "Note", "Yazmaya başla": "Start writing",
+    "Telefon erişimi": "Phone access", "Wi-Fi ağı açar. Telefonlar kütüphane ve haritayı görür, notları göremez. Pil tüketimini artırır.": "Opens a Wi-Fi network. Phones can use the library and map but cannot see your notes. Uses more battery.",
+    "Parlaklık": "Brightness", "Yedekleme": "Backup",
+    "Notların ve noktaların USB belleğe kopyalanır. Dosya şifresizdir, belleği bulan okuyabilir.": "Copies your notes and places to a USB drive. The file is not encrypted: anyone who finds the drive can read it.",
+    "USB belleğe yedekle": "Back up to USB", "Yedekten geri yükle": "Restore a backup", "Kapat": "Close",
+    // Yaralı ve kayıp kayıt formu
+    "Kayıtlar": "Register", "Yaralı, kayıp ve güvende olanlar": "Injured, missing and safe people", "‹ Kayıtlar": "‹ Register",
+    "Yaralı ve kayıp kayıtları parolayla korunuyor. Parolayı cihazın başındaki kişiden iste.": "The injured and missing register is password-protected. Ask the person at the device for the password.",
+    "Gir": "Enter", "Yeni kayıt": "New record", "Ad, yer ya da açıklama ara": "Search names, places or descriptions", "Kayıtlarda ara": "Search the register",
+    "Telefonlarla paylaşım": "Sharing with phones", "Paylaşma": "Don't share", "Parolayla": "With password", "Parolasız": "No password",
+    "Yeni parola": "New password", "Bütün kayıtları sil": "Delete all records",
+    "Kişisel bilgi içerir. Kayıtlar yalnız bu cihazda tutulur; gerekenden fazlasını yazma.": "This holds personal information. Records stay on this device only; write no more than needed.",
+    "Ad soyad": "Full name", "Durum": "Status", "Yaş": "Age", "Bilinmiyorsa tahmin": "Estimate if unknown", "Nerede": "Where",
+    "Bulunduğu ya da en son görüldüğü yer": "Where they are, or were last seen", "Açıklama": "Description", "Yaralanma, giysi, ayırt edici özellik": "Injuries, clothing, distinguishing features",
+    "Yakını ya da iletişim": "Relative or contact", "Kaydı yapan": "Recorded by",
+    "Yaralı": "Injured", "Kayıp": "Missing", "Güvende": "Safe", "Vefat": "Deceased", "Tümü": "All",
+    "Kayıtlara ulaşılamadı": "The register could not be reached", "Aramaya uyan kayıt yok.": "No records match the search.", "Henüz kayıt yok.": "No records yet.",
+    "Aynı adla {n} kayıt var": "{n} records have this name", "Kaydedildi: {a}. Son değişiklik: {b}.": "Recorded: {a}. Last change: {b}.",
+    "Kayıt kaydedildi.": "Record saved.", "Kaydedilmemiş değişiklik var. Çıkılsın mı?": "You have unsaved changes. Leave anyway?", "Çık": "Leave",
+    '"{ad}" kaydı silinsin mi? Geri alınamaz.': 'Delete the record for "{ad}"? This cannot be undone.',
+    "Kayıtlar yalnız bu ekranda görünür.": "Records are visible on this screen only.",
+    "Telefon erişimi açıkken Wi-Fi ağına bağlanan telefonlar parolayla girip kayıt ekler ve düzeltir. Silme yalnız bu ekrandan yapılır.": "While phone access is on, phones on the Wi-Fi network can enter with the password to add and correct records. Records can be deleted only on this screen.",
+    "Wi-Fi ağına bağlanan herkes parolasız görür, ekler ve düzeltir. Silme yalnız bu ekrandan yapılır.": "Anyone on the Wi-Fi network can see, add and correct records without a password. Records can be deleted only on this screen.",
+    "Paylaşım ayarı okunamadı.": "The sharing setting could not be read.", "Paylaşım ayarı değiştirilemedi.": "The sharing setting could not be changed.",
+    "Parolasız paylaşılsın mı? Wi-Fi ağına bağlanan herkes kişilerin bilgilerini görür ve değiştirebilir.": "Share without a password? Anyone on the Wi-Fi network can see and change people's details.",
+    "Parolasız paylaş": "Share without password", "Yeni parola verilsin mi? Girmiş telefonlar yeni parolayı yazmak zorunda kalır.": "Set a new password? Phones already signed in must enter the new one.",
+    "Yenile": "Renew", "Parola değiştirilemedi.": "The password could not be changed.",
+    "Bütün kayıtlar silinsin mi? {n} kişi. Geri alınamaz.": "Delete all records? {n} people. This cannot be undone.", "Hepsini sil": "Delete all", "Bütün kayıtlar silindi.": "All records were deleted.",
+    "Parola yanlış": "Wrong password", "Çok fazla yanlış deneme. Bir dakika bekle": "Too many wrong attempts. Wait a minute", "Kayıt sınırına ulaşıldı": "The register is full",
+    "Cihaz paneline ulaşılamıyor": "The device panel cannot be reached", "Kayıtlar için parola gerekiyor": "The register needs a password", "Kayıt bulunamadı": "Record not found",
+    "USB belleğe aktar": "Export to USB", "Yetkililere teslim için tablo dosyası (CSV). Dosya şifresizdir, belleği bulan kişilerin bilgilerini okuyabilir.": "A spreadsheet file (CSV) to hand to the authorities. It is not encrypted: anyone who finds the drive can read people's details.",
+    "Kayıtlar USB belleğe aktarılsın mı? Dosya şifresizdir; belleği yalnız teslim edeceğin kişiye ver.": "Export the register to USB? The file is not encrypted; give the drive only to the person you hand it to.", "Aktar": "Export",
+    "Aktarılıyor, belleği çıkarma.": "Exporting. Do not remove the drive.", "Aktarıldı: {n} kişi, {file}. Belleği çıkarabilirsin.": "Exported: {n} people, {file}. You can remove the drive.", "Aktarılacak kayıt yok": "There are no records to export",
+    // Duyuru panosu
+    "Duyuru panosu": "Notice board", "Ağdaki herkes okur ve yazar": "Everyone on the network reads and writes", "Panoyu temizle": "Clear the board",
+    "Takma adın": "Your nickname", "Duyurunu ya da notunu yaz": "Write your notice or note", "Mesaj": "Message", "Gönder": "Send",
+    "Wi-Fi ağına bağlanan herkes okur. Telefon numarası gibi kişisel bilgi yazmadan önce düşün.": "Everyone on the Wi-Fi network can read this. Think before posting personal details such as phone numbers.",
+    "Henüz mesaj yok.": "No messages yet.", "Pano yüklenemedi.": "The board could not load.", "Cihazdan": "From the device",
+    "Bu mesaj silinsin mi?": "Delete this message?", "Mesaj silinemedi.": "The message could not be deleted.", "Mesaj gönderilemedi": "The message could not be sent",
+    "Bütün mesajlar silinsin mi? Geri alınamaz.": "Delete all messages? This cannot be undone.", "Mesajlar silinemedi.": "The messages could not be deleted.",
+    "Çok sık yazıyorsun. Bir dakika bekle": "You are posting too often. Wait a minute", "Mesaj bulunamadı": "Message not found",
+    // Yerel sohbet
+    "Yerel sohbet": "Local chat", "İnternetsiz yazışma, özel mesaj": "Chat without internet, private messages",
+    "Wi-Fi ağındaki telefonlarla internetsiz yazış. Başlamak için bir takma ad seç.": "Chat with phones on the Wi-Fi network without internet. Pick a nickname to start.",
+    "Katıl": "Join", "Sohbeti temizle": "Clear the chat", "Adını değiştir": "Change your name", "Adın: {ad}": "Your name: {ad}",
+    "Özel mesajı yalnız sen ve karşındaki kişi görürsünüz. Mesajlar cihazda saklandığı için cihaza erişimi olan biri teknik olarak okuyabilir.": "Only you and the other person see a private message. Messages are stored on the device, so someone with access to the device could technically read them.",
+    "Sohbete ulaşılamadı": "The chat could not be reached", "Sohbete ulaşılamadı.": "The chat could not be reached.", "Herkes": "Everyone", "Cihaz": "Device",
+    "Herkese yaz": "Write to everyone", "{ad} kişisine özel yaz": "Write privately to {ad}", "Henüz mesaj yok. İlk mesajı sen yaz.": "No messages yet. Write the first one.",
+    "Bu kişiyle henüz yazışmadın.": "You have not written to this person yet.", "Bütün sohbet silinsin mi? Özel mesajlar da silinir. Geri alınamaz.": "Delete the whole chat? Private messages are deleted too. This cannot be undone.",
+    "Önce sohbete katıl": "Join the chat first", "Önce takma adını yaz": "Write your nickname first", "Bu kişi sohbette yok": "This person is not in the chat",
+    "Çok sık yeni ad aldın. Biraz bekle": "You took new names too often. Wait a little",
+    // Sesli okuma ve kütüphane listesi
+    "Sesli oku": "Read aloud", "‹ Sonuçlar": "‹ Results", "Kütüphanede bu aramaya uyan madde yok. Başka sözcüklerle dene.": "Nothing in the library matches this search. Try other words.",
+    "“{q}” için sonuçlar": "Results for “{q}”", "Kütüphanede arama yapılamadı.": "The library search failed.",
+    "Madde içindeki bağlantıyla açılan sayfa okunamaz. Maddeyi arama listesinden aç.": "A page opened from a link inside an article cannot be read aloud. Open the article from the search list.",
+    "Bu dilde ses kurulu değil.": "No voice is installed for this language.", "Bu dilde ses kurulu değil": "No voice is installed for this language",
+    "Madde okunamadı.": "The article could not be read.", "Bu sayfada okunacak metin yok.": "This page has no text to read.", "Sesli okunamadı": "It could not be read aloud",
+    "Ses üretilemedi": "The speech could not be produced", "Ses beklenenden büyük": "The speech was larger than expected",
+    "Geçersiz madde": "Invalid article", "Madde bulunamadı": "Article not found",
+    "Nasıl anlarsın.": "Signs.", "Ne yap.": "What to do.", "Yapma.": "Do not.",
+    "Türkçe ses (Piper, dfki)": "Turkish voice (Piper, dfki)", "DFKI ses kayıtları (MaryTTS); model: Piper katkıcıları": "DFKI recordings (MaryTTS); model: Piper contributors",
+    "Ticari kullanılamaz": "Not for commercial use", "İngilizce ses (Piper, LJSpeech)": "English voice (Piper, LJSpeech)",
+    "Keith Ito, LibriVox kayıtları; model: Piper katkıcıları": "Keith Ito, LibriVox recordings; model: Piper contributors", "Kamu malı": "Public domain",
+    "Open Home Foundation ve Piper katkıcıları": "Open Home Foundation and Piper contributors", "eSpeak NG katkıcıları": "eSpeak NG contributors",
+    // Araçlar
+    "Araçlar": "Tools", "Kurulumda seçilen uygulamalar": "Apps chosen during setup",
+    "Bu ekranda araç sayfaları açılmaz. Telefondan ya da bilgisayardan aşağıdaki adresle aç.": "Tool pages cannot open on this screen. Open them from a phone or computer with the address below.",
+    "Henüz çalışmıyor. Konteynerle kurulan araçlar ilk açılışta internetten iner; birkaç dakika sürebilir.": "Not running yet. Container tools download from the internet on first start; this can take a few minutes.",
+    "Ağdaki cihazlardan: bu cihazın adresi, {port} numaralı bağlantı noktası.": "From devices on the network: this device's address, port {port}.",
+    "Geliştirme: sahte pil": "Development: fake battery", "Doluluk": "Charge", "Şarja takılı": "Charging",
+    "Pil bitiyor": "Battery almost empty", "Şarja takarsan kapanma iptal edilir. Açık not otomatik kaydedilir.": "Plug in the charger to cancel the shutdown. Your open note is saved automatically.",
+    "Cihaz kapatıldı": "Device shut down", "Benzetim: masaüstünde gerçek kapatma yapılmaz.": "Simulation: nothing is shut down on a desktop computer.", "Devam et": "Continue",
+    "Henüz nokta yok. Aile buluşma yerini ekleyerek başla.": "No places yet. Start by adding your family meeting point.", "Yeni nokta ekle": "Add a place",
+    "Ad": "Name", "Tür": "Type", "Kaydet": "Save", "Yerini değiştir": "Move",
+    "Yedekler": "Backups", "Yalnız eksik notlar ve noktalar eklenir, cihazdakiler silinmez.": "Only missing notes and places are added. Nothing on the device is deleted.", "Bu bellekte yedek yok.": "There are no backups on this drive.",
+    // app.js
+    "Harita dosyası cihazda yok.": "There is no map on this device.", "Bu tarayıcı haritayı gösteremiyor.": "This browser cannot show the map.",
+    "112'yi ara": "Call 112", "Nasıl anlarsın": "Signs", "Ne yap": "What to do", "Yapma": "Do not", "Kaynak": "Source", "Rehber yüklenemedi.": "The guide could not load.",
+    "Notlar yüklenemedi.": "Your notes could not load.", "Boş not": "Empty note", "Kaydedildi": "Saved", "Kaydedilemedi": "Not saved", "Not kaydedilemedi. Yeniden deneniyor.": "The note was not saved. Trying again.", "Kaydediliyor": "Saving",
+    "Bu not silinsin mi? Geri alınamaz.": "Delete this note? This cannot be undone.", "Not silinemedi.": "The note could not be deleted.",
+    "Liste yüklenemedi.": "The list could not load.", "Lisans metni": "License text", "Lisans metni açılamadı.": "The license text could not open.", "İçerik": "Content", "Yazılım": "Software",
+    "İşletim sistemi ve üzerindeki programlar Debian ve Raspberry Pi OS paketleridir. Her birinin lisansı cihazda /usr/share/doc klasöründedir.": "The operating system and its programs are Debian and Raspberry Pi OS packages. Each license is on the device in /usr/share/doc.",
+    "Özet hazırlanıyor, bir dakikadan uzun sürebilir. Beklerken işaretli cümlelere bakabilirsin.": "Preparing a summary. This can take more than a minute. Meanwhile, read the highlighted sentences.",
+    "Özet aşağıda, kaynakların altında.": "The summary is below the sources.", "Yapay zekâ yanılabilir. Karar vermeden önce yukarıdaki kaynak metni oku.": "AI can be wrong. Read the source text above before you decide.", "Dikkat: özetteki {n} sayısı kaynakta yazmıyor. Yukarıdaki metne güven.": "Careful: {n} in the summary is not in the source. Trust the text above.",
+    "Kütüphanede bu konuda bir şey bulunamadı. Soruyu başka sözcüklerle dene.": "The library has nothing on this. Try other words.", "Yanıt üretilemedi.": "No answer was produced.",
+    "Durdur": "Stop", "Kütüphanede aranıyor…": "Searching the library…", "Durduruldu.": "Stopped.", "Yapay zekâya ulaşılamadı.": "The AI could not be reached.",
+    "Pil": "Battery", "Pil ?": "Battery ?", "Pil azaldı. Şarja tak veya pilleri değiştir.": "Battery low. Charge it or change the cells.", "{n} saniye sonra kapanacak": "Shutting down in {n} seconds",
+    "Kalan süre": "Time left", "yaklaşık {n} saat": "about {n} hours", "Şarj gücü": "Charging power", "Tüketim": "Power use", "Gerilim": "Voltage", "{a} V (hücre {b} V)": "{a} V (cell {b} V)", "Okunamıyor": "Cannot be read", "Priz": "Mains power",
+    "Uyarı": "Warning", "Pillerin gerilimi farklı. Dördünü birlikte, aynı tür pille değiştir.": "The cells have different voltages. Replace all four together with the same type.",
+    "Ağ adı": "Network name", "Parola": "Password", "Adres": "Address", "Bağlantı yok": "No connection",
+    "Telefon erişimi değiştirilemedi.": "Phone access could not be changed.", "Parlaklık değiştirilemedi.": "Brightness could not be changed.", "Cihaz kapatılsın mı?": "Shut down the device?", "Cihaz kapatılamadı.": "The device could not shut down.",
+    "{a} not, {b} nokta": "{a} notes, {b} places", "USB bellek kullanılamadı": "The USB drive could not be used", "Yedekleniyor, belleği çıkarma.": "Backing up. Do not remove the drive.", "Yedeklendi: {n}. Belleği çıkarabilirsin.": "Backed up: {n}. You can remove the drive.",
+    "Bellek okunuyor.": "Reading the drive.", "Bozuk dosya": "Damaged file", "Geri yükleniyor, belleği çıkarma.": "Restoring. Do not remove the drive.", "Eklendi: {n}. Belleği çıkarabilirsin.": "Added: {n}. You can remove the drive.", "Yedektekilerin hepsi cihazda zaten var.": "Everything in this backup is already on the device.",
+    "Sahte pil ayarlanamadı.": "The fake battery could not be set.", "Panel servisine ulaşılamıyor. Yeniden deneniyor.": "The panel service does not respond. Trying again.",
+    // map.js
+    "Toplanma alanları yüklenemedi.": "Assembly areas could not load.", "Bu bölge için cihazda kayıtlı toplanma alanı bulunmuyor. Bölge verileri eksik olabilir.": "No assembly areas are stored on this device for this region. Regional data may be incomplete.", "Noktaların yüklenemedi.": "Your places could not load.", "Veri": "Data", "Toplanma alanı": "Assembly area",
+    '"{ad}" silinsin mi? Geri alınamaz.': 'Delete "{ad}"? This cannot be undone.', "Nokta silinemedi.": "The place could not be deleted.", "Nokta kaydedilemedi.": "The place could not be saved.", "Düzenle": "Edit",
+    "Yer bulunamadı.": "No place found.", "Arama yapılamadı.": "The search failed.", "Buradasın": "You are here", "Yaklaşık {n} m hata payı": "Accurate to about {n} m", "GPS konumu": "GPS location",
+    "GPS alıcısı bulunamadı. Takılı mı?": "No GPS receiver found. Is it connected?", "Uydu aranıyor. Açık havada birkaç dakika sürebilir.": "Looking for satellites. This can take a few minutes outdoors.", "GPS servisi çalışmıyor.": "The GPS service is not running.", "Konum alınamadı.": "Your location could not be read.",
+    // Yer ve nokta türleri
+    "Buluşma yeri": "Meeting point", "Su": "Water", "Barınak": "Shelter", "Sağlık": "Health", "Diğer": "Other",
+    "Ada": "Island", "Akarsu": "River", "Akaryakıt": "Fuel station", "Belediye": "Town hall", "Bölge": "Region", "Dağ": "Mountain", "Eczane": "Pharmacy", "Elçilik": "Embassy", "Göl": "Lake", "Hastane": "Hospital", "Havalimanı": "Airport",
+    "Kale": "Castle", "Köprü": "Bridge", "Köy": "Village", "Liman": "Port", "Mahalle": "Neighbourhood", "Market": "Shop", "Mevki": "Locality", "Mezra": "Hamlet", "Müze": "Museum", "Okul": "School", "Otogar": "Bus station", "Park": "Park", "Polis": "Police", "Pınar": "Spring",
+    "Sağlık merkezi": "Health centre", "Semt": "Quarter", "Sokak": "Street", "Stadyum": "Stadium", "Tepe": "Hill", "Toplum merkezi": "Community centre", "Üniversite": "University", "İbadet yeri": "Place of worship", "İl": "Province", "İlçe": "District",
+    "İlçe merkezi": "Town", "İstasyon": "Station", "İtfaiye": "Fire station", "İçme suyu": "Drinking water", "Şehir": "City",
+    // Sunucudan gelen hatalar
+    "Kütüphaneye ulaşılamıyor.": "The library cannot be reached.", "Yapay zekâ başka bir soruyu yanıtlıyor. Kaynağı okuyabilir ya da birazdan yeniden sorabilirsin.": "The AI is answering another question. Read the source or ask again shortly.",
+    "Yapay zekâ yanıt veremedi.": "The AI could not answer.", "Yapay zekâ modeli cihazda yok": "There is no AI model on this device",
+    "USB bellekte başka bir işlem sürüyor": "The USB drive is busy", "USB bellekte yer yok": "The USB drive is full", "USB bellek yazmaya karşı korumalı": "The USB drive is write-protected", "USB bellek kullanılamadı. Çıkarıp yeniden tak": "The USB drive could not be used. Remove it and plug it in again",
+    "USB bellek bulunamadı. Takıp birkaç saniye bekle": "No USB drive found. Plug one in and wait a few seconds", "Birden çok USB bellek takılı. Yalnız birini bırak": "More than one USB drive is connected. Leave only one",
+    "USB belleğin biçimi desteklenmiyor. Bilgisayarda FAT32 ya da exFAT olarak biçimlendir": "This USB drive's format is not supported. Format it as FAT32 or exFAT on a computer",
+    "Yedek yazıldı ama bellek ayrılamadı. Cihazı kapatıp belleği öyle çıkar": "The backup was written but the drive is still in use. Shut down the device before removing it",
+    "Notlar yedeklenemeyecek kadar büyük": "Your notes are too large to back up", "Yazılan yedek doğrulanamadı, bellek bozuk olabilir": "The backup could not be verified. The drive may be faulty",
+    "Yedek dosyası bulunamadı": "The backup file was not found", "Yedek dosyası okunamıyor": "The backup file cannot be read", "Yedek dosyası bozuk ya da bu sürüme uygun değil": "The backup file is damaged or does not suit this version",
+    // Lisans listesi
+    "kayıt": "records", "ülke": "countries", "Harita ve yer adları": "Map and place names", "Yer adları": "Place names", "Toplanma alanları (diğer ülkeler)": "Assembly areas (other countries)",
+    "OpenStreetMap katkıcıları": "OpenStreetMap contributors", "Kiwix katkıcıları": "Kiwix contributors", "MapLibre katkıcıları": "MapLibre contributors", "ggml yazarları": "ggml authors", "Kendi yazarları": "Their own authors",
+    "Wikipedia yazarları": "Wikipedia authors", "Vikikitap yazarları": "Wikibooks authors", "Vikikaynak yazarları": "Wikisource authors", "Vikisözlük yazarları": "Wiktionary authors", "Wikivoyage yazarları": "Wikivoyage authors", "LibreTexts yazarları": "LibreTexts authors",
+    "Vikikitap": "Wikibooks", "Vikikaynak": "Wikisource", "Vikisözlük": "Wiktionary", "Kiwix kitaplığı (zimgit)": "Kiwix library (zimgit)",
+    "Her belgenin kendi yazarı": "The author of each document", "Belgeye göre değişir": "Varies by document", "Kitaba göre değişir": "Varies by book", "Kaynağın koşulları geçerlidir": "The source's own terms apply",
+    "NHS (Birleşik Krallık)": "NHS (United Kingdom)", "Birleşik Krallık Hükûmeti": "UK Government", "FEMA (ABD)": "FEMA (USA)", "Lisansı bilinmiyor": "License unknown", "Bilinmiyor": "Unknown", "MIT ve BSD 3-Clause": "MIT and BSD 3-Clause",
+    "Açık lisansı yok, kaynak gösterilmiştir": "No open license; the source is credited", "AFAD kayıtları (afet.live derlemesi)": "AFAD records (compiled by afet.live)", "Afet Koordinasyon; kayıtları kurumlar girer. afetkoordinasyon.com": "Afet Koordinasyon; records are entered by institutions. afetkoordinasyon.com",
+    // Güncelleme
+    "Güncelleme": "Updates", "Kur": "Install", "Vazgeç": "Cancel", "İndir": "Download", "Dön": "Go back",
+    "Bu güncelleme yeni sistem paketleri ister. Kurarken cihaz internete bağlı olmalı.": "This update needs new system packages. The device must be online while installing.",
+    "İnternetten denetle": "Check online", "USB bellekten güncelle": "Update from USB stick", "USB belleğe kopyala": "Copy to USB stick",
+    "Güvenlik güncellemeleri": "Security updates",
+    "İnternet varken Debian'ın güvenlik düzeltmeleri kendiliğinden kurulur. Cihaz kendiliğinden yeniden başlamaz.": "When online, Debian security fixes are installed automatically. The device never restarts by itself.",
+    "Kurulan düzeltmelerin bir kısmı cihaz kapatılıp açılınca etkin olur.": "Some installed fixes take effect after the device is turned off and on.",
+    "Kurulu sürüm: {n}": "Installed version: {n}", "Yeni sürüm: {n}": "New version: {n}", "{n} MB": "{n} MB",
+    "İndiriliyor: {n}": "Downloading: {n}", "Güncellendi: {n}": "Updated: {n}", "{n} sürümüne dön": "Go back to {n}",
+    "Denetleniyor.": "Checking.", "Cihaz güncel.": "The device is up to date.", "Bellek okunuyor, çıkarma.": "Reading the stick, do not remove it.",
+    "Kopyalanıyor, belleği çıkarma.": "Copying, do not remove the stick.", "Kopyalandı: {n}. Belleği çıkarabilirsin.": "Copied: {n}. You can remove the stick.",
+    "{n} sürümü kurulsun mu? Panel birkaç saniye kapanıp yeniden açılır.": "Install version {n}? The panel closes for a few seconds and opens again.",
+    "Önceki sürüme ({n}) dönülsün mü?": "Go back to the previous version ({n})?",
+    "Araçların yeni sürümü var:": "New tool versions are available:", "Araçları güncelle": "Update tools",
+    "İnternet gerekebilir. Güncellenemeyen araç eski sürümüyle çalışmaya devam eder.": "This may need internet. A tool that cannot be updated keeps working with its old version.",
+    "Araçlar güncellensin mi? Büyük araçlarda indirme uzun sürebilir.": "Update the tools? Large tools can take a long time to download.",
+    "Araçlar denetleniyor": "Checking tools", "Araçlar güncelleniyor": "Updating tools", "Araçlar güncellendi": "Tools updated",
+    "Bütün araçlar güncel": "All tools are up to date",
+    "Bazı araçlar güncellenemedi. İnternet bağlantısını denetleyip yeniden dene": "Some tools could not be updated. Check the internet connection and try again",
+    "Paket denetleniyor": "Checking the package", "Gereken paketler kuruluyor": "Installing required packages", "Dosyalar açılıyor": "Unpacking files",
+    "Önceki sürüm saklanıyor": "Keeping the previous version", "Yeni sürüm yerleştiriliyor": "Putting the new version in place", "Güncellendi": "Updated",
+    "Önceki sürüm geri yükleniyor": "Restoring the previous version", "Önceki sürüme dönüldü": "Went back to the previous version",
+    "Güncelleme yarıda kalmıştı. Önceki sürüm geri yüklendi": "An update was interrupted. The previous version was restored",
+    "Güvenlik güncellemeleri açıldı": "Security updates turned on", "Güvenlik güncellemeleri kapatıldı": "Security updates turned off",
+    "Güncelleme yapılamadı": "The update failed", "Paketin sürümü geçersiz": "The package version is invalid", "İmza denetlenemedi": "The signature could not be checked",
+    "Paketin imzası geçersiz. Bu paket A.C.İ.L.'den gelmiyor ya da bozulmuş": "The package signature is invalid. It does not come from A.C.İ.L. or it is damaged",
+    "Paketin bilgisi eksik ya da bozuk": "The package information is missing or damaged", "Paket çok büyük": "The package is too large",
+    // Telefondan yönetim
+    "Yönetici girişi": "Admin sign-in", "Yönetici çıkışı": "Admin sign-out", "Giriş": "Sign in", "Yönetici parolası": "Admin password",
+    "Cihazın bütün ayarları açılır. Parolayı kurulumu yapan kişi belirledi.": "All device settings open. The person who set up the device chose the password.",
+    "Telefondan yönetim": "Manage from a phone", "Yeni yönetici parolası": "New admin password",
+    "Açık. Cihazın Wi-Fi ağına bağlanan telefon, ana ekrandaki “Yönetici girişi” ile bu paneli açabilir.": "On. A phone on the device's Wi-Fi network can open this panel with “Admin sign-in” on the home screen.",
+    "Kapalı. Parola belirlersen cihazı telefondan da yönetebilirsin.": "Off. Set a password to manage the device from a phone too.",
+    "Kapalı. Bu cihazın ekranı yok: yönetmek için parola belirle.": "Off. This device has no screen: set a password to manage it.",
+    "Yönetim ayarı okunamadı.": "The admin setting could not be read.",
+    "Yönetici parolası kaydedildi. Açık yönetici girişleri kapandı.": "Admin password saved. Open admin sessions were signed out.",
+    "Parola kaydedilemedi. En az 8 karakter olmalı.": "The password could not be saved. It needs at least 8 characters.",
+    "Giriş yapılamadı.": "Could not sign in.",
+    "Telefondan yönetim kapalı": "Managing from a phone is off", "Yönetici girişi gerekiyor": "Admin sign-in needed",
+    "Wi-Fi ağı kapanırsa bu telefonun cihazla bağlantısı da kesilir. Ağ, cihaz yeniden açılınca geri gelir. Kapatılsın mı?": "If the Wi-Fi network turns off, this phone loses its connection to the device too. The network comes back when the device restarts. Turn it off?",
+    "Bu dosya bir A.C.İ.L. güncellemesi değil": "This file is not an A.C.İ.L. update", "Bu güncelleme başka tür bir cihaz için": "This update is for another kind of device",
+    "Paket okunamadı": "The package could not be read", "Paket eksik ya da bozuk. Yeniden indir ya da kopyala": "The package is incomplete or damaged. Download or copy it again",
+    "Güncelleme sunucusunun yanıtı anlaşılamadı": "The update server's reply could not be understood", "Kurulacak güncelleme bulunamadı": "The update to install was not found",
+    "Bu sürüm kurulu sürümden yeni değil": "This version is not newer than the installed one",
+    "Bu güncelleme için internet gerekiyor (yeni sistem paketleri). Cihazı internete bağlayıp yeniden dene": "This update needs the internet (new system packages). Connect the device and try again",
+    "Paket açılamadı": "The package could not be unpacked", "Güncelleme kurulamadı. Önceki sürüm geri yüklendi": "The update could not be installed. The previous version was restored",
+    "Dönülecek önceki sürüm yok": "There is no previous version to go back to", "Bellekte bu cihaza uygun yeni bir güncelleme yok": "The stick has no newer update for this device",
+    "Cihazda aktarılacak güncelleme yok": "There is no update on the device to copy", "Güncelleme adresi ayarlanmamış": "No update address is set",
+    "Güncelleme sunucusuna ulaşılamadı. İnternet bağlantısını denetle": "Could not reach the update server. Check the internet connection",
+    "Paket beklenenden büyük": "The package is larger than expected", "İndirilen paket duyurulanla aynı değil": "The downloaded package does not match the announced one",
+    "İndirme yarıda kaldı. İnternet bağlantısını denetleyip yeniden dene": "The download stopped. Check the internet connection and try again",
+    "Cihaz bu işlemi yapamadı": "The device could not do this", "Önce güncellemeyi denetle": "Check for the update first", "Önce güncellemeyi bul": "Find the update first", "İndirme sürüyor": "A download is in progress",
+  };
+  const KEY = "dil", saved = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+  // Seçim yapılmamışsa son bilinen kurulum dili (sessionStorage) kullanılır; ilk açılışta start() öğrenir.
+  const base = () => { try { return sessionStorage.getItem(KEY); } catch { return null; } };
+  const lang = (saved() ?? base()) === "en" ? "en" : "tr", english = lang === "en";
+  const t = (text, values = {}) => (english ? EN[text] ?? text : text).replace(/\{(\w+)\}/g, (m, k) => values[k] ?? m);
+  if (english) {
+    document.documentElement.lang = "en";
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode, text = node.data.trim();
+      if (EN[text]) node.data = node.data.replace(text, EN[text]);
+    }
+    for (const node of document.querySelectorAll("[placeholder], [aria-label], [title]"))
+      for (const name of ["placeholder", "aria-label", "title"]) if (EN[node.getAttribute(name)]) node.setAttribute(name, EN[node.getAttribute(name)]);
+    document.querySelector("#poweroff").textContent = "Shut down";
+  }
+  return {
+    EN, lang, english, t, locale: english ? "en-GB" : "tr-TR", percent: (n) => (english ? `${n}%` : `%${n}`),
+    set(next) { localStorage.setItem(KEY, next); location.reload(); },
+    start(installed) {
+      if (saved() || installed === lang) return false;
+      try { sessionStorage.setItem(KEY, installed); } catch { return false; }
+      location.reload();
+      return true;
+    },
+  };
+})();

@@ -1,0 +1,1759 @@
+{
+  "yetenekler": [
+    {
+      "id": "kutuphane",
+      "ad": "Kütüphane",
+      "aciklama": "Wikipedia, tıp, hayatta kalma ve eğitim kaynakları. İnternetsiz okunur ve aranır.",
+      "onerilen": true,
+      "ad_en": "Library",
+      "aciklama_en": "Wikipedia, medicine, survival and education. Read and search it without internet.",
+      "bellek": 60
+    },
+    {
+      "id": "harita",
+      "ad": "Harita",
+      "aciklama": "İstediğin ülkeler ya da bütün dünya. Kendi noktaların, yer arama ve toplanma alanları.",
+      "onerilen": true,
+      "ad_en": "Map",
+      "aciklama_en": "Choose the countries you need, or the whole world. Includes your own places, place search and assembly areas.",
+      "bellek": 200
+    },
+    {
+      "id": "model",
+      "ad": "Yapay zekâ",
+      "aciklama": "Kütüphaneye soru sor. Bütün işlem cihazda yapılır, hiçbir şey dışarı gitmez.",
+      "onerilen": true,
+      "ad_en": "AI",
+      "aciklama_en": "Ask your library questions. Everything runs on the device and nothing is sent out.",
+      "bellek": 0
+    }
+  ],
+  "gruplar": [
+    {
+      "id": "wikipedia-tr",
+      "ad": "Türkçe Wikipedia",
+      "tek": true,
+      "ad_en": "Turkish Wikipedia",
+      "dil": "tr"
+    },
+    {
+      "id": "wikipedia-en",
+      "ad": "İngilizce Wikipedia",
+      "tek": true,
+      "ad_en": "English Wikipedia",
+      "dil": "en"
+    },
+    {
+      "id": "tip",
+      "ad": "Tıp",
+      "aciklama": "Bu kaynaklar İngilizcedir ve doktorun yerini tutmaz.",
+      "ad_en": "Medicine",
+      "aciklama_en": "These sources are in English and do not replace a doctor.",
+      "oneri": [
+        "acil"
+      ]
+    },
+    {
+      "id": "hayatta-kalma",
+      "ad": "Hayatta kalma ve hazırlık",
+      "aciklama": "Bu kaynaklar İngilizcedir.",
+      "ad_en": "Survival and preparedness",
+      "aciklama_en": "These sources are in English.",
+      "oneri": [
+        "acil"
+      ]
+    },
+    {
+      "id": "egitim",
+      "ad": "Eğitim ve başvuru",
+      "aciklama": "Ders kitapları, sözlük ve onarım.",
+      "ad_en": "Education and reference",
+      "aciklama_en": "Textbooks, dictionary and repair guides."
+    }
+  ],
+  "icerik": [
+    {
+      "id": "harita-temel",
+      "adim": "harita",
+      "grup": "harita",
+      "gizli": true,
+      "ad": "Dünya haritası, kaba",
+      "ad_en": "World map, coarse",
+      "aciklama": "Her harita kurulumuna eklenir.",
+      "aciklama_en": "Added to every map installation.",
+      "lisans": "ODbL 1.0",
+      "kaynak": {
+        "tur": "kesit"
+      },
+      "dosya": "harita/temel.pmtiles",
+      "boyut": 45192102
+    },
+    {
+      "id": "harita-yerler",
+      "adim": "harita",
+      "grup": "harita",
+      "ad": "Yer arama ve toplanma alanları",
+      "aciklama": "Haritasını seçtiğin ülkelerde şehir, köy ve önemli yer araması ile toplanma alanları. Türkiye'de mahalle ve sokaklar da aranır. Kayıtlar eksik ya da eski olabilir; yerel tabelaları ve duyuruları izle.",
+      "lisans": "Kaynağa göre değişir",
+      "onerilen": true,
+      "kaynak": {
+        "tur": "kendi",
+        "yol": "harita/yerler.db"
+      },
+      "dosya": "harita/yerler.db",
+      "url": "https://github.com/spechroma/acil/releases/download/ek-dosyalar/yerler-e49e5949.db",
+      "boyut": 64081920,
+      "sha256": "e49e5949047d4dd4469fc4f74d328805e6e543ec6ea2d40d7e3ba88ae268c27d",
+      "ad_en": "Place search and assembly areas",
+      "aciklama_en": "Search for cities, villages and key places, plus assembly areas, in every country you choose. In Türkiye you can also search neighbourhoods and streets. Records may be missing or out of date; follow local signs and announcements.",
+      "lisans_en": "Varies by source",
+      "ulke": "TR"
+    },
+    {
+      "id": "wikipedia-tr-top-mini",
+      "adim": "kutuphane",
+      "grup": "wikipedia-tr",
+      "ad": "Hızlı başvuru",
+      "aciklama": "En çok okunan maddelerin yalnız özetleri.",
+      "lisans": "CC BY-SA 4.0",
+      "dil": "tr",
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "wikipedia",
+        "on": "wikipedia_tr_top_mini"
+      },
+      "surum": "2026-10",
+      "dosya": "wikipedia_tr_top_mini_2026-10.zim",
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_tr_top_mini_2026-10.zim",
+      "boyut": 150963575,
+      "sha256": "c15df56e0fa88ab42ef907b6cef8c860d0506422c7cab204385ba8686f5c9265",
+      "ad_en": "Quick reference",
+      "aciklama_en": "Summaries of the most-read articles."
+    },
+    {
+      "id": "wikipedia-tr-top-nopic",
+      "adim": "kutuphane",
+      "grup": "wikipedia-tr",
+      "ad": "Popüler maddeler",
+      "aciklama": "En çok okunan maddelerin tam metni, resimsiz.",
+      "lisans": "CC BY-SA 4.0",
+      "dil": "tr",
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "wikipedia",
+        "on": "wikipedia_tr_top_nopic"
+      },
+      "surum": "2026-10",
+      "dosya": "wikipedia_tr_top_nopic_2026-10.zim",
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_tr_top_nopic_2026-10.zim",
+      "boyut": 619983937,
+      "sha256": "f6087a64689eaa02f285c319f8e6859ddbfd75d686c5a42bffd891b317b5580e",
+      "ad_en": "Popular articles",
+      "aciklama_en": "Full text of the most-read articles, no pictures."
+    },
+    {
+      "id": "wikipedia-tr-top-maxi",
+      "adim": "kutuphane",
+      "grup": "wikipedia-tr",
+      "ad": "Popüler maddeler, resimli",
+      "aciklama": "En çok okunan maddeler, resimleriyle.",
+      "lisans": "CC BY-SA 4.0",
+      "dil": "tr",
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "wikipedia",
+        "on": "wikipedia_tr_top_maxi"
+      },
+      "ad_en": "Popular articles with pictures",
+      "aciklama_en": "The most-read articles, with pictures.",
+      "surum": "2026-10",
+      "dosya": "wikipedia_tr_top_maxi_2026-10.zim",
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_tr_top_maxi_2026-10.zim",
+      "boyut": 1752705536,
+      "sha256": "9b34734c405b07cbd5059a035c6faeb5fcc495f32737d852df617ccbd2b9f3cb"
+    },
+    {
+      "id": "wikipedia-tr-all-mini",
+      "adim": "kutuphane",
+      "grup": "wikipedia-tr",
+      "ad": "Tamamı, kısa",
+      "aciklama": "Bütün maddelerin yalnız özetleri.",
+      "lisans": "CC BY-SA 4.0",
+      "dil": "tr",
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "wikipedia",
+        "on": "wikipedia_tr_all_mini"
+      },
+      "surum": "2026-09",
+      "dosya": "wikipedia_tr_all_mini_2026-09.zim",
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_tr_all_mini_2026-09.zim",
+      "boyut": 1220962214,
+      "sha256": "62a003593d9d152162fb0e4d6eb7fbe2927768b8f0f7bcd73df17c17af5bdc05",
+      "ad_en": "Everything, short",
+      "aciklama_en": "Summaries of every article."
+    },
+    {
+      "id": "wikipedia-tr-all-nopic",
+      "adim": "kutuphane",
+      "grup": "wikipedia-tr",
+      "ad": "Tamamı, resimsiz",
+      "aciklama": "Bütün maddelerin tam metni.",
+      "lisans": "CC BY-SA 4.0",
+      "dil": "tr",
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "wikipedia",
+        "on": "wikipedia_tr_all_nopic"
+      },
+      "surum": "2026-09",
+      "dosya": "wikipedia_tr_all_nopic_2026-09.zim",
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_tr_all_nopic_2026-09.zim",
+      "boyut": 3746434106,
+      "sha256": "136930794c46a9f7283a4903881d06721a872b6550a4f352492999a33b61069b",
+      "ad_en": "Everything, no pictures",
+      "aciklama_en": "Full text of every article."
+    },
+    {
+      "id": "wikipedia-tr-all-maxi",
+      "adim": "kutuphane",
+      "grup": "wikipedia-tr",
+      "ad": "Tamamı, resimli",
+      "aciklama": "Bütün maddeler, resimleriyle.",
+      "lisans": "CC BY-SA 4.0",
+      "dil": "tr",
+      "onerilen": true,
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "wikipedia",
+        "on": "wikipedia_tr_all_maxi"
+      },
+      "surum": "2026-09",
+      "dosya": "wikipedia_tr_all_maxi_2026-09.zim",
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_tr_all_maxi_2026-09.zim",
+      "boyut": 8907256395,
+      "sha256": "b8f9458b471fcb5203af4bce17c0776989a5074a7d1a9054796e676ed337d911",
+      "ad_en": "Everything with pictures",
+      "aciklama_en": "Every article, with pictures."
+    },
+    {
+      "id": "wikipedia-en-top-mini",
+      "adim": "kutuphane",
+      "grup": "wikipedia-en",
+      "ad": "Hızlı başvuru",
+      "aciklama": "En çok okunan maddelerin yalnız özetleri.",
+      "lisans": "CC BY-SA 4.0",
+      "dil": "en",
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "wikipedia",
+        "on": "wikipedia_en_top_mini"
+      },
+      "surum": "2026-09",
+      "dosya": "wikipedia_en_top_mini_2026-09.zim",
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_top_mini_2026-09.zim",
+      "boyut": 296858160,
+      "sha256": "9e75b5f03b4ff61864772d811bd9715c9cdc27a429229abb779aaa3cc3aa8e05",
+      "ad_en": "Quick reference",
+      "aciklama_en": "Summaries of the most-read articles."
+    },
+    {
+      "id": "wikipedia-en-top-nopic",
+      "adim": "kutuphane",
+      "grup": "wikipedia-en",
+      "ad": "Popüler maddeler",
+      "aciklama": "En çok okunan maddelerin tam metni, resimsiz.",
+      "lisans": "CC BY-SA 4.0",
+      "dil": "en",
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "wikipedia",
+        "on": "wikipedia_en_top_nopic"
+      },
+      "surum": "2026-12",
+      "dosya": "wikipedia_en_top_nopic_2026-12.zim",
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_top_nopic_2026-12.zim",
+      "boyut": 3467743184,
+      "sha256": "e587d14ebbb7fbe3809e14ffc221ec19d33beb1b2df602117906ffc8f6ec9705",
+      "ad_en": "Popular articles",
+      "aciklama_en": "Full text of the most-read articles, no pictures."
+    },
+    {
+      "id": "wikipedia-en-top-maxi",
+      "adim": "kutuphane",
+      "grup": "wikipedia-en",
+      "ad": "Popüler maddeler, resimli",
+      "aciklama": "En çok okunan maddeler, resimleriyle.",
+      "lisans": "CC BY-SA 4.0",
+      "dil": "en",
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "wikipedia",
+        "on": "wikipedia_en_top_maxi"
+      },
+      "ad_en": "Popular articles with pictures",
+      "aciklama_en": "The most-read articles, with pictures.",
+      "surum": "2026-12",
+      "dosya": "wikipedia_en_top_maxi_2026-12.zim",
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_top_maxi_2026-12.zim",
+      "boyut": 7748075450,
+      "sha256": "67baf08ea025ef3951e3738db0633037dc335db661121b68323fdc11e231d732"
+    },
+    {
+      "id": "wikipedia-en-all-mini",
+      "adim": "kutuphane",
+      "grup": "wikipedia-en",
+      "ad": "Tamamı, kısa",
+      "aciklama": "Bütün maddelerin yalnız özetleri.",
+      "lisans": "CC BY-SA 4.0",
+      "dil": "en",
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "wikipedia",
+        "on": "wikipedia_en_all_mini"
+      },
+      "surum": "2026-09",
+      "dosya": "wikipedia_en_all_mini_2026-09.zim",
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_all_mini_2026-09.zim",
+      "boyut": 14386799064,
+      "sha256": "350d8956ee3d7abe2839c464c3a983f93d6934a16c7f04b10715b49439dfd349",
+      "ad_en": "Everything, short",
+      "aciklama_en": "Summaries of every article."
+    },
+    {
+      "id": "wikipedia-en-top1m-nopic",
+      "adim": "kutuphane",
+      "grup": "wikipedia-en",
+      "ad": "Geniş, resimsiz",
+      "aciklama": "En çok okunan bir milyon maddenin tam metni.",
+      "lisans": "CC BY-SA 4.0",
+      "dil": "en",
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "wikipedia",
+        "on": "wikipedia_en_top1m_nopic"
+      },
+      "ad_en": "Large, no pictures",
+      "aciklama_en": "Full text of the one million most-read articles.",
+      "surum": "2026-11",
+      "dosya": "wikipedia_en_top1m_nopic_2026-11.zim",
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_top1m_nopic_2026-11.zim",
+      "boyut": 23279094948,
+      "sha256": "fdc653d3e5bb33d37b8396976f49e6b86b77f9d86390b6ab0e0923de4872a22a"
+    },
+    {
+      "id": "wikipedia-en-top1m-maxi",
+      "adim": "kutuphane",
+      "grup": "wikipedia-en",
+      "ad": "Geniş, resimli",
+      "aciklama": "En çok okunan bir milyon madde, resimleriyle.",
+      "lisans": "CC BY-SA 4.0",
+      "dil": "en",
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "wikipedia",
+        "on": "wikipedia_en_top1m_maxi"
+      },
+      "ad_en": "Large with pictures",
+      "aciklama_en": "The one million most-read articles, with pictures.",
+      "surum": "2026-04",
+      "dosya": "wikipedia_en_top1m_maxi_2026-04.zim",
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_top1m_maxi_2026-04.zim",
+      "boyut": 49385355700,
+      "sha256": "e28fc26c5325547b30c98521794e4a7243c56d845278abf0795f8206b281f81b"
+    },
+    {
+      "id": "wikipedia-en-all-nopic",
+      "adim": "kutuphane",
+      "grup": "wikipedia-en",
+      "ad": "Tamamı, resimsiz",
+      "aciklama": "Bütün maddelerin tam metni.",
+      "lisans": "CC BY-SA 4.0",
+      "dil": "en",
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "wikipedia",
+        "on": "wikipedia_en_all_nopic"
+      },
+      "surum": "2026-06",
+      "dosya": "wikipedia_en_all_nopic_2026-06.zim",
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_all_nopic_2026-06.zim",
+      "boyut": 52690706555,
+      "sha256": "441a56d9e05b2d98f8ae9acb7986a513ed47904d73852c92dc6b7d50baa122e5",
+      "ad_en": "Everything, no pictures",
+      "aciklama_en": "Full text of every article."
+    },
+    {
+      "id": "wikipedia-en-all-maxi",
+      "adim": "kutuphane",
+      "grup": "wikipedia-en",
+      "ad": "Tamamı, resimli",
+      "aciklama": "Bütün maddeler, resimleriyle.",
+      "lisans": "CC BY-SA 4.0",
+      "dil": "en",
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "wikipedia",
+        "on": "wikipedia_en_all_maxi"
+      },
+      "surum": "2026-08",
+      "dosya": "wikipedia_en_all_maxi_2026-08.zim",
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_all_maxi_2026-08.zim",
+      "boyut": 127418087648,
+      "sha256": "34162d18b9f96f494eac48a73a309c72e0bc95d85f76be405d0f5de795854aa6",
+      "ad_en": "Everything with pictures",
+      "aciklama_en": "Every article, with pictures."
+    },
+    {
+      "id": "tip-kitaplari",
+      "adim": "kutuphane",
+      "grup": "tip",
+      "ad": "Saha ve acil tıp kitapları",
+      "aciklama": "Saha ve acil durum tıbbı üzerine kitaplar.",
+      "lisans": "Kaynağa göre değişir",
+      "seviye": 1,
+      "dil": "en",
+      "onerilen": true,
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "other",
+        "on": "zimgit-medicine_en"
+      },
+      "surum": "2024-08",
+      "dosya": "zimgit-medicine_en_2024-08.zim",
+      "url": "https://download.kiwix.org/zim/other/zimgit-medicine_en_2024-08.zim",
+      "boyut": 70179585,
+      "sha256": "a86c31b93e9800aae2cd812ef18cbf9c087a7537784c62fbc259db7f9f9d18c0",
+      "ad_en": "Field and emergency medicine books",
+      "aciklama_en": "Books on field and emergency medicine.",
+      "lisans_en": "Varies by source"
+    },
+    {
+      "id": "nhs-ilaclar",
+      "adim": "kutuphane",
+      "grup": "tip",
+      "ad": "NHS ilaç rehberi",
+      "aciklama": "İlaçların kullanımı, dozu ve yan etkileri.",
+      "lisans": "Kaynağına bak",
+      "seviye": 1,
+      "dil": "en",
+      "onerilen": true,
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "zimit",
+        "on": "nhs.uk_en_medicines"
+      },
+      "surum": "2026-09b",
+      "dosya": "nhs.uk_en_medicines_2026-09b.zim",
+      "url": "https://download.kiwix.org/zim/zimit/nhs.uk_en_medicines_2026-09b.zim",
+      "boyut": 15322705,
+      "sha256": "349f7bc833aa1cfedd1cdd10fbb9ae575aac63b22e17639bfaee6568b6668b62",
+      "ad_en": "NHS medicines guide",
+      "aciklama_en": "How medicines are used, their doses and side effects.",
+      "lisans_en": "See the source"
+    },
+    {
+      "id": "wikipedia-tip",
+      "adim": "kutuphane",
+      "grup": "tip",
+      "ad": "Wikipedia Tıp",
+      "aciklama": "İngilizce Wikipedia'nın tıp maddeleri, resimli.",
+      "lisans": "CC BY-SA 4.0",
+      "seviye": 2,
+      "dil": "en",
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "wikipedia",
+        "on": "wikipedia_en_medicine_maxi"
+      },
+      "surum": "2026-10",
+      "dosya": "wikipedia_en_medicine_maxi_2026-10.zim",
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_medicine_maxi_2026-10.zim",
+      "boyut": 1864210320,
+      "sha256": "9a1570f2f346aa18694ee520e0483f19b7447f69e0970e2f727c53ccf0dcc7d6",
+      "ad_en": "Wikipedia Medicine",
+      "aciklama_en": "Medical articles from English Wikipedia, with pictures."
+    },
+    {
+      "id": "mdwiki",
+      "adim": "kutuphane",
+      "grup": "tip",
+      "ad": "MDWiki",
+      "aciklama": "Sağlık gönüllülerinin düzenlediği tıp ansiklopedisi.",
+      "lisans": "CC BY-SA 4.0",
+      "seviye": 2,
+      "dil": "en",
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "other",
+        "on": "mdwiki_en_all_maxi"
+      },
+      "surum": "2025-11",
+      "dosya": "mdwiki_en_all_maxi_2025-11.zim",
+      "url": "https://download.kiwix.org/zim/other/mdwiki_en_all_maxi_2025-11.zim",
+      "boyut": 2302838768,
+      "sha256": "ee51df7860dbcab8c628aad32cf9972726ab708d784cdaf3e217d596920edf80",
+      "ad_en": "MDWiki",
+      "aciklama_en": "A medical encyclopedia edited by health volunteers."
+    },
+    {
+      "id": "libretexts-tip",
+      "adim": "kutuphane",
+      "grup": "tip",
+      "ad": "LibreTexts Tıp",
+      "aciklama": "Üniversite düzeyinde tıp ders kitapları.",
+      "lisans": "Kaynağa göre değişir",
+      "seviye": 3,
+      "dil": "en",
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "libretexts",
+        "on": "libretexts.org_en_med"
+      },
+      "surum": "2025-01",
+      "dosya": "libretexts.org_en_med_2025-01.zim",
+      "url": "https://download.kiwix.org/zim/libretexts/libretexts.org_en_med_2025-01.zim",
+      "boyut": 1192567339,
+      "sha256": "1def4fb3c76d347cfd2af9eabd8f8edefd24086cc17b476130f710214a5bbc1e",
+      "ad_en": "LibreTexts Medicine",
+      "aciklama_en": "University-level medical textbooks.",
+      "lisans_en": "Varies by source"
+    },
+    {
+      "id": "su-aritma",
+      "adim": "kutuphane",
+      "grup": "hayatta-kalma",
+      "ad": "Su arıtma kitaplığı",
+      "aciklama": "Suyu bulma, arıtma ve saklama.",
+      "lisans": "Kaynağa göre değişir",
+      "seviye": 1,
+      "dil": "en",
+      "onerilen": true,
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "other",
+        "on": "zimgit-water_en"
+      },
+      "surum": "2024-08",
+      "dosya": "zimgit-water_en_2024-08.zim",
+      "url": "https://download.kiwix.org/zim/other/zimgit-water_en_2024-08.zim",
+      "boyut": 20924451,
+      "sha256": "392c7bc970a44fddd61dd17f6eabf1f4e21936f2d5c27c83093e1dc475cb56b6",
+      "ad_en": "Water purification library",
+      "aciklama_en": "Finding, purifying and storing water.",
+      "lisans_en": "Varies by source"
+    },
+    {
+      "id": "gida-saklama",
+      "adim": "kutuphane",
+      "grup": "hayatta-kalma",
+      "ad": "Gıda hazırlama ve saklama",
+      "aciklama": "Kurutma, konserve ve uzun süre saklama.",
+      "lisans": "Kaynağa göre değişir",
+      "seviye": 1,
+      "dil": "en",
+      "onerilen": true,
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "other",
+        "on": "zimgit-food-preparation_en"
+      },
+      "surum": "2025-04",
+      "dosya": "zimgit-food-preparation_en_2025-04.zim",
+      "url": "https://download.kiwix.org/zim/other/zimgit-food-preparation_en_2025-04.zim",
+      "boyut": 97822565,
+      "sha256": "db92c6c9dac14ff30f1cbc15aa834a7c012c6e87d4ff0519f33a0902ab6e732b",
+      "ad_en": "Food preparation and storage",
+      "aciklama_en": "Drying, canning and long-term storage.",
+      "lisans_en": "Varies by source"
+    },
+    {
+      "id": "afet-sonrasi",
+      "adim": "kutuphane",
+      "grup": "hayatta-kalma",
+      "ad": "Afet sonrası kitaplığı",
+      "aciklama": "Barınma, temizlik ve yeniden kurma.",
+      "lisans": "Kaynağa göre değişir",
+      "seviye": 2,
+      "dil": "en",
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "other",
+        "on": "zimgit-post-disaster_en"
+      },
+      "surum": "2024-05",
+      "dosya": "zimgit-post-disaster_en_2024-05.zim",
+      "url": "https://download.kiwix.org/zim/other/zimgit-post-disaster_en_2024-05.zim",
+      "boyut": 644665513,
+      "sha256": "0ba9bb358b768b94eb0d7920752fe356bf097de514ee61843f3a4da6cce174f8",
+      "ad_en": "Post-disaster library",
+      "aciklama_en": "Shelter, sanitation and rebuilding.",
+      "lisans_en": "Varies by source"
+    },
+    {
+      "id": "prepare-uk",
+      "adim": "kutuphane",
+      "grup": "hayatta-kalma",
+      "ad": "Prepare (Birleşik Krallık)",
+      "aciklama": "Resmî afete hazırlık bilgileri.",
+      "lisans": "Kaynağına bak",
+      "seviye": 2,
+      "dil": "en",
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "zimit",
+        "on": "beready.campaign.gov.uk_en_all"
+      },
+      "surum": "2026-11a",
+      "dosya": "beready.campaign.gov.uk_en_all_2026-11a.zim",
+      "url": "https://download.kiwix.org/zim/zimit/beready.campaign.gov.uk_en_all_2026-11a.zim",
+      "boyut": 166069949,
+      "sha256": "84d1f8887451d0b200004ccec7665332fe81b01a0c6a589446c146cb16e32fd1",
+      "ad_en": "Prepare (United Kingdom)",
+      "aciklama_en": "Official emergency preparedness advice.",
+      "lisans_en": "See the source"
+    },
+    {
+      "id": "ready-gov",
+      "adim": "kutuphane",
+      "grup": "hayatta-kalma",
+      "ad": "Ready.gov (ABD)",
+      "aciklama": "Resmî afete hazırlık sitesi, belgeleriyle.",
+      "lisans": "Kaynağına bak",
+      "seviye": 3,
+      "dil": "en",
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "zimit",
+        "on": "ready.gov_en_all"
+      },
+      "surum": "2026-10",
+      "dosya": "ready.gov_en_all_2026-10.zim",
+      "url": "https://download.kiwix.org/zim/zimit/ready.gov_en_all_2026-10.zim",
+      "boyut": 2063895408,
+      "sha256": "c88ce03db2a6dd855c1075d87abb6dceac678718e0dd3fa7912009469b9ca225",
+      "ad_en": "Ready.gov (United States)",
+      "aciklama_en": "Official preparedness site, including its documents.",
+      "lisans_en": "See the source"
+    },
+    {
+      "id": "vikikitap",
+      "adim": "kutuphane",
+      "grup": "egitim",
+      "ad": "Vikikitap",
+      "aciklama": "Türkçe ders kitapları ve kılavuzlar.",
+      "lisans": "CC BY-SA 4.0",
+      "seviye": 1,
+      "dil": "tr",
+      "onerilen": true,
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "wikibooks",
+        "on": "wikibooks_tr_all_maxi"
+      },
+      "surum": "2026-12",
+      "dosya": "wikibooks_tr_all_maxi_2026-12.zim",
+      "url": "https://download.kiwix.org/zim/wikibooks/wikibooks_tr_all_maxi_2026-12.zim",
+      "boyut": 27596269,
+      "sha256": "5f589fff3cd6e35c1f349848864c55ae00ef2d50d14cc221a991300d984f3c7a",
+      "ad_en": "Vikikitap (Wikibooks)",
+      "aciklama_en": "Textbooks and manuals in Turkish."
+    },
+    {
+      "id": "vikikaynak",
+      "adim": "kutuphane",
+      "grup": "egitim",
+      "ad": "Vikikaynak",
+      "aciklama": "Türkçe özgün metinler ve belgeler.",
+      "lisans": "CC BY-SA 4.0",
+      "seviye": 1,
+      "dil": "tr",
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "wikisource",
+        "on": "wikisource_tr_all_maxi"
+      },
+      "surum": "2026-10",
+      "dosya": "wikisource_tr_all_maxi_2026-10.zim",
+      "url": "https://download.kiwix.org/zim/wikisource/wikisource_tr_all_maxi_2026-10.zim",
+      "boyut": 68263980,
+      "sha256": "40e4bb3617572e21d76d16e010fc814ba051eede40c808db407cbf5389460b70",
+      "ad_en": "Vikikaynak (Wikisource)",
+      "aciklama_en": "Original texts and documents in Turkish."
+    },
+    {
+      "id": "vikisozluk",
+      "adim": "kutuphane",
+      "grup": "egitim",
+      "ad": "Vikisözlük",
+      "aciklama": "Türkçe açıklamalı çok dilli sözlük.",
+      "lisans": "CC BY-SA 4.0",
+      "seviye": 2,
+      "dil": "tr",
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "wiktionary",
+        "on": "wiktionary_tr_all_nopic"
+      },
+      "surum": "2026-10",
+      "dosya": "wiktionary_tr_all_nopic_2026-10.zim",
+      "url": "https://download.kiwix.org/zim/wiktionary/wiktionary_tr_all_nopic_2026-10.zim",
+      "boyut": 812544663,
+      "sha256": "a3b710826c24c38cfe0f357a827721b070c8256b0f7ae0c82bcac6624274ff49",
+      "ad_en": "Vikisözlük (Wiktionary)",
+      "aciklama_en": "Multilingual dictionary explained in Turkish."
+    },
+    {
+      "id": "wikivoyage",
+      "adim": "kutuphane",
+      "grup": "egitim",
+      "ad": "Wikivoyage",
+      "aciklama": "Ülke ve şehir gezi rehberleri.",
+      "lisans": "CC BY-SA 4.0",
+      "seviye": 2,
+      "dil": "en",
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "wikivoyage",
+        "on": "wikivoyage_en_all_maxi"
+      },
+      "surum": "2026-12",
+      "dosya": "wikivoyage_en_all_maxi_2026-12.zim",
+      "url": "https://download.kiwix.org/zim/wikivoyage/wikivoyage_en_all_maxi_2026-12.zim",
+      "boyut": 1081020568,
+      "sha256": "61101566fa74bef7a2e5f3d02eb0174e9b15f9fa8a9d1b6015fcb29dd72019ac",
+      "ad_en": "Wikivoyage",
+      "aciklama_en": "Travel guides to countries and cities."
+    },
+    {
+      "id": "wikibooks-en",
+      "adim": "kutuphane",
+      "grup": "egitim",
+      "ad": "Wikibooks",
+      "aciklama": "İngilizce ders kitapları ve kılavuzlar, resimli.",
+      "lisans": "CC BY-SA 4.0",
+      "seviye": 3,
+      "dil": "en",
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "wikibooks",
+        "on": "wikibooks_en_all_maxi"
+      },
+      "surum": "2026-10",
+      "dosya": "wikibooks_en_all_maxi_2026-10.zim",
+      "url": "https://download.kiwix.org/zim/wikibooks/wikibooks_en_all_maxi_2026-10.zim",
+      "boyut": 4739739728,
+      "sha256": "835014cde2c385f80a6388847fb8962429966a3a64a03b58552f1684cc83e7c8",
+      "ad_en": "Wikibooks",
+      "aciklama_en": "Textbooks and manuals in English, with pictures."
+    },
+    {
+      "id": "ifixit",
+      "adim": "kutuphane",
+      "grup": "egitim",
+      "ad": "iFixit onarım rehberleri",
+      "aciklama": "Telefon, bilgisayar ve ev aletleri için resimli onarım adımları.",
+      "lisans": "CC BY-NC-SA 3.0, ticari olmayan kullanım",
+      "seviye": 3,
+      "dil": "en",
+      "kaynak": {
+        "tur": "kiwix",
+        "klasor": "ifixit",
+        "on": "ifixit_en_all"
+      },
+      "surum": "2026-12",
+      "dosya": "ifixit_en_all_2026-12.zim",
+      "url": "https://download.kiwix.org/zim/ifixit/ifixit_en_all_2026-12.zim",
+      "boyut": 4261438116,
+      "sha256": "42a7940cd71c44468055fd7d40837d45e51f2762a4e7da33a28f7ee3e2e6e003",
+      "ad_en": "iFixit repair guides",
+      "aciklama_en": "Illustrated repair steps for phones, computers and home appliances.",
+      "lisans_en": "CC BY-NC-SA 3.0, non-commercial use"
+    },
+    {
+      "id": "gemma-4-e2b",
+      "adim": "model",
+      "grup": "model",
+      "ad": "Gemma 4 E2B",
+      "aciklama": "Denediğimiz modeller içinde Türkçede en güvenilir olan.",
+      "lisans": "Apache 2.0",
+      "onerilen": true,
+      "puan": [
+        89,
+        11,
+        0
+      ],
+      "kaynak": {
+        "tur": "huggingface",
+        "depo": "unsloth/gemma-4-E2B-it-qat-GGUF",
+        "ad": "gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf"
+      },
+      "surum": "2026-07-17",
+      "dosya": "modeller/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf",
+      "url": "https://huggingface.co/unsloth/gemma-4-E2B-it-qat-GGUF/resolve/66a399f68ddd113b06dff02fca9523e55465d11d/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf",
+      "boyut": 2620370976,
+      "sha256": "e531007218dfab990486a5de7676a6932d6ea8dea233d1f698d7c21cf8a16889",
+      "ad_en": "Gemma 4 E2B",
+      "aciklama_en": "The most reliable in Turkish of the models we tested.",
+      "bellek": 4000
+    },
+    {
+      "id": "qwen-3.5-2b",
+      "adim": "model",
+      "grup": "model",
+      "ad": "Qwen3.5 2B",
+      "aciklama": "Daha az yer kaplar, daha sık yanılır.",
+      "lisans": "Apache 2.0",
+      "puan": [
+        75,
+        20,
+        5
+      ],
+      "kaynak": {
+        "tur": "huggingface",
+        "depo": "unsloth/Qwen3.5-2B-GGUF",
+        "ad": "Qwen3.5-2B-Q4_K_M.gguf"
+      },
+      "surum": "2026-03-02",
+      "dosya": "modeller/Qwen3.5-2B-Q4_K_M.gguf",
+      "url": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/f6d5376be1edb4d416d56da11e5397a961aca8ae/Qwen3.5-2B-Q4_K_M.gguf",
+      "boyut": 1280835840,
+      "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+      "ad_en": "Qwen3.5 2B",
+      "aciklama_en": "Takes less space and is wrong more often.",
+      "bellek": 2300
+    },
+    {
+      "id": "kumru-2b",
+      "adim": "model",
+      "grup": "model",
+      "ad": "Kumru 2B (deneysel)",
+      "aciklama": "Türkiye'de geliştirilen Kumru'nun bu cihaz için eğittiğimiz sürümü. Deneysel: testimizde Gemma'dan sık yanıldı; özeti hep kaynakla karşılaştır.",
+      "lisans": "Apache 2.0",
+      "deneysel": true,
+      "puan": [
+        89,
+        8,
+        3
+      ],
+      "kaynak": {
+        "tur": "kendi",
+        "yol": "modeller/kumru-2b-acil3-Q4_K_M.gguf"
+      },
+      "surum": "2026-12-24",
+      "dosya": "modeller/kumru-2b-acil3-Q4_K_M.gguf",
+      "boyut": 1458561152,
+      "sha256": "b3859416425c54e1ed2b28547cd2e97d88644ed010032dc983d74a68e14aa9a2",
+      "ad_en": "Kumru 2B (experimental)",
+      "aciklama_en": "Our version of the Turkish model Kumru, trained for this device. Experimental: it was wrong more often than Gemma in our test; always compare the summary with the source.",
+      "bellek": 2400
+    }
+  ],
+  "moduller": [
+    {
+      "id": "gps",
+      "ad": "GPS",
+      "ad_en": "GPS",
+      "aciklama": "Haritada bulunduğun yeri gösterir.",
+      "aciklama_en": "Shows where you are on the map.",
+      "donanim": "USB ya da seri GPS alıcısı",
+      "donanim_en": "USB or serial GPS receiver",
+      "paket": [
+        "gpsd"
+      ],
+      "bellek": 5,
+      "mb": 2,
+      "ekran": true,
+      "lisans": "BSD 2-Clause",
+      "kategori": "saha",
+      "kur": "paket"
+    },
+    {
+      "id": "radyo",
+      "ad": "Radyo dinleme",
+      "ad_en": "Radio listening",
+      "aciklama": "RTL-SDR araçları: FM ve diğer açık yayınları alır. Yayın yapmaz.",
+      "aciklama_en": "RTL-SDR tools: receive FM and other open broadcasts. Receive only.",
+      "donanim": "RTL-SDR USB alıcı ve anten",
+      "donanim_en": "RTL-SDR USB receiver and antenna",
+      "paket": [
+        "rtl-sdr"
+      ],
+      "bellek": 30,
+      "mb": 2,
+      "ekran": false,
+      "lisans": "GPL 2.0",
+      "kategori": "saha",
+      "kur": "paket"
+    },
+    {
+      "id": "sensor",
+      "ad": "Kablosuz sensörler",
+      "ad_en": "Wireless sensors",
+      "aciklama": "rtl_433: hava istasyonu, sıcaklık ve nem sensörlerini okur.",
+      "aciklama_en": "rtl_433: read weather stations, temperature and humidity sensors.",
+      "donanim": "RTL-SDR USB alıcı ve anten",
+      "donanim_en": "RTL-SDR USB receiver and antenna",
+      "paket": [
+        "rtl-433"
+      ],
+      "bellek": 20,
+      "mb": 3,
+      "ekran": false,
+      "lisans": "GPL 2.0",
+      "kategori": "saha",
+      "kur": "paket"
+    },
+    {
+      "id": "ucak",
+      "kategori": "saha",
+      "ad": "Uçak takibi",
+      "ad_en": "Aircraft tracking",
+      "aciklama": "readsb: yakındaki uçakların yayınladığı konumları haritada gösterir.",
+      "aciklama_en": "readsb: shows the positions broadcast by nearby aircraft on a map.",
+      "lisans": "GPL 3.0",
+      "paket": [
+        "readsb"
+      ],
+      "ram": 1,
+      "donanim": "RTL-SDR USB alıcı ve anten",
+      "donanim_en": "RTL-SDR USB receiver and antenna",
+      "mb": 3,
+      "bellek": 20,
+      "ekran": false,
+      "kur": "paket"
+    },
+    {
+      "id": "hava",
+      "kategori": "saha",
+      "ad": "Hava ve hava kalitesi ölçümü",
+      "ad_en": "Weather and air quality",
+      "aciklama": "Sıcaklık, nem, basınç ve toz ölçer, geçmişini çizer.",
+      "aciklama_en": "Measures temperature, humidity, pressure and dust, and charts the history.",
+      "lisans": "MIT",
+      "ram": 0.5,
+      "turler": [
+        "pi5",
+        "pi4",
+        "pi3",
+        "sbc"
+      ],
+      "donanim": "BME280 (sıcaklık, nem, basınç); isteğe bağlı SPS30 ya da PMS5003 toz sensörü",
+      "donanim_en": "BME280 (temperature, humidity, pressure); optional SPS30 or PMS5003 dust sensor",
+      "kur": "yerel",
+      "mb": 1,
+      "bellek": 15,
+      "panel": true,
+      "not": "Sensörler takılınca kendiliğinden bulunur. Basınç 3 saatte 3 hPa'dan çok düşerse uyarır. Gerçek sensörle henüz denenmedi.",
+      "not_en": "Sensors are found automatically when connected. Warns when pressure falls more than 3 hPa in 3 hours. Not yet tested with a real sensor."
+    },
+    {
+      "id": "sarsinti",
+      "kategori": "saha",
+      "ad": "Sarsıntı kaydı",
+      "ad_en": "Shake recorder",
+      "aciklama": "İvmeölçerle sarsıntıyı kaydeder. Erken uyarı vermez.",
+      "aciklama_en": "Records shaking with an accelerometer. It does not give early warning.",
+      "lisans": "MIT",
+      "ram": 0.5,
+      "turler": [
+        "pi5",
+        "pi4",
+        "pi3",
+        "sbc"
+      ],
+      "donanim": "ADXL345 ya da MPU6050 (ucuz), ADXL355 (hassas) ivmeölçer",
+      "donanim_en": "ADXL345 or MPU6050 (low cost), ADXL355 (sensitive) accelerometer",
+      "kur": "yerel",
+      "mb": 1,
+      "bellek": 20,
+      "panel": true,
+      "not": "Sarsıntıyı süresi, en yüksek ivmesi ve yaklaşık şiddetiyle kaydeder. Erken uyarı vermez. Gerçek sensörle henüz denenmedi.",
+      "not_en": "Records shaking with its duration, peak acceleration and approximate intensity. It does not give early warning. Not yet tested with a real sensor."
+    },
+    {
+      "id": "kamera",
+      "kategori": "saha",
+      "ad": "Kamera kaydı",
+      "ad_en": "Camera recording",
+      "aciklama": "Motion: kamerada hareket olunca kayıt alır, görüntü cihazda kalır.",
+      "aciklama_en": "Motion: records when the camera sees movement. Video stays on the device.",
+      "lisans": "GPL 2.0",
+      "paket": [
+        "motion"
+      ],
+      "ram": 1,
+      "donanim": "USB ya da ağ kamerası",
+      "donanim_en": "USB or network camera",
+      "not": "Kamera görüntüsü yalnız bu cihazdan izlenir.",
+      "mb": 10,
+      "bellek": 60,
+      "adres": {
+        "port": 8765,
+        "yol": "/",
+        "ag": false
+      },
+      "not_en": "The camera can only be watched on this device.",
+      "kur": "paket"
+    },
+    {
+      "id": "kayit",
+      "kategori": "saha",
+      "ad": "Yaralı ve kayıp kayıt formu",
+      "ad_en": "Casualty and missing persons register",
+      "aciklama": "Yaralı, kayıp ve bulunan kişilerin listesi. Kayıtlar yalnız cihazda kalır.",
+      "aciklama_en": "A list of injured, missing and found people. Records stay on the device.",
+      "lisans": "GPL 3.0",
+      "ram": 0.5,
+      "mb": 1,
+      "bellek": 5,
+      "kur": "yerel",
+      "not": "Wi-Fi ağındaki telefonlarla parolalı, parolasız ya da hiç paylaşılmayacak şekilde ayarlanır. Kayıtlar USB belleğe tablo olarak aktarılabilir.",
+      "not_en": "Can be shared with phones on the Wi-Fi network with or without a password, or not at all. Records can be exported to a USB drive as a spreadsheet.",
+      "panel": true
+    },
+    {
+      "id": "mesh",
+      "ad": "Meshtastic mesajlaşma",
+      "ad_en": "Meshtastic messaging",
+      "aciklama": "İnternet ve baz istasyonu olmadan, cihazdan cihaza yazılı mesaj.",
+      "aciklama_en": "Text messages from device to device, without internet or cell towers.",
+      "donanim": "LoRa modülü ya da Meshtastic cihazı",
+      "donanim_en": "LoRa module or Meshtastic device",
+      "lisans": "GPL 3.0",
+      "kategori": "iletisim",
+      "paket": [
+        "python3-meshtastic"
+      ],
+      "mb": 10,
+      "bellek": 40,
+      "ekran": false,
+      "kur": "paket"
+    },
+    {
+      "id": "telsiz",
+      "ad": "Amatör telsiz (APRS)",
+      "ad_en": "Amateur radio (APRS)",
+      "aciklama": "Direwolf: telsizle konum ve kısa mesaj alıp verir. Yayın yapmak için amatör telsizcilik belgesi gerekir.",
+      "aciklama_en": "Direwolf: exchange positions and short messages by radio. You need an amateur radio licence to transmit.",
+      "donanim": "Telsiz ve ses arabirimi",
+      "donanim_en": "Radio transceiver and audio interface",
+      "paket": [
+        "direwolf"
+      ],
+      "bellek": 30,
+      "mb": 4,
+      "ekran": false,
+      "lisans": "GPL 2.0",
+      "kategori": "iletisim",
+      "kur": "paket"
+    },
+    {
+      "id": "sohbet",
+      "kategori": "iletisim",
+      "ad": "Yerel sohbet",
+      "ad_en": "Local chat",
+      "aciklama": "Cihazın Wi-Fi ağındaki telefonlar internetsiz yazışır.",
+      "aciklama_en": "Phones on the device's Wi-Fi can message each other without internet.",
+      "lisans": "GPL 3.0",
+      "ram": 0.5,
+      "mb": 1,
+      "bellek": 10,
+      "kur": "yerel",
+      "not": "Telefonlar takma adla katılır; herkese açık odada ve birbirine özel yazar. Herkese açık mesajları cihazdan silebilirsin.",
+      "not_en": "Phones join with a nickname and write in the open room or privately to each other. You can delete open-room messages on the device.",
+      "panel": true
+    },
+    {
+      "id": "pano",
+      "kategori": "iletisim",
+      "ad": "Duyuru panosu",
+      "ad_en": "Notice board",
+      "aciklama": "Ağdaki herkesin okuyup not bırakabildiği ortak sayfa.",
+      "aciklama_en": "A shared page where everyone on the network can read and leave notes.",
+      "lisans": "GPL 3.0",
+      "ram": 0.5,
+      "mb": 1,
+      "bellek": 5,
+      "kur": "yerel",
+      "not": "Wi-Fi ağındaki telefonlar takma adla yazar; mesajları cihazdan silebilirsin.",
+      "not_en": "Phones on the Wi-Fi network post with a nickname; you can delete messages on the device.",
+      "panel": true
+    },
+    {
+      "id": "ceviri",
+      "kategori": "iletisim",
+      "ad": "Çevrimdışı çeviri",
+      "ad_en": "Offline translation",
+      "aciklama": "LibreTranslate: Türkçe, İngilizce, Arapça ve diğer dillerde internetsiz metin çevirisi.",
+      "aciklama_en": "LibreTranslate: text translation between Turkish, English, Arabic and other languages without internet.",
+      "lisans": "AGPL 3.0",
+      "kur": "konteyner",
+      "imaj": "docker.io/libretranslate/libretranslate:v1.11.0@sha256:0fc2e45e252c94adb64046e8f21a6635f860bdeceeff1a15283434a7b7f98c30",
+      "mb": 6000,
+      "bellek": 1500,
+      "ram": 4,
+      "bit64": true,
+      "adres": {
+        "port": 5100,
+        "yol": "/",
+        "ag": true
+      },
+      "portlar": {
+        "tcp": [
+          5100
+        ]
+      },
+      "not": "Dil dosyaları ilk açılışta iner (yaklaşık 4 GB).",
+      "not_en": "Language files download on first start (about 4 GB)."
+    },
+    {
+      "id": "yazici",
+      "kategori": "paylasim",
+      "ad": "Yazıcı paylaşımı",
+      "ad_en": "Printer sharing",
+      "aciklama": "CUPS: USB yazıcıyı evdeki bütün cihazlara açar.",
+      "aciklama_en": "CUPS: makes a USB printer available to every device at home.",
+      "lisans": "Apache 2.0",
+      "paket": [
+        "cups",
+        "printer-driver-all"
+      ],
+      "ram": 0.5,
+      "donanim": "USB yazıcı",
+      "donanim_en": "USB printer",
+      "mb": 120,
+      "bellek": 40,
+      "adres": {
+        "port": 631,
+        "yol": "/",
+        "ag": true
+      },
+      "portlar": {
+        "tcp": [
+          631
+        ]
+      },
+      "kur": "paket"
+    },
+    {
+      "id": "dosya-paylasimi",
+      "ad": "Dosya paylaşımı",
+      "ad_en": "File sharing",
+      "aciklama": "Samba: evdeki bilgisayarlar için ortak klasör.",
+      "aciklama_en": "Samba: a shared folder for the computers at home.",
+      "lisans": "GPL 3.0",
+      "kategori": "paylasim",
+      "paket": [
+        "samba"
+      ],
+      "ram": 0.5,
+      "not": "Ağdaki herkes ortak klasörü okuyup yazabilir.",
+      "mb": 60,
+      "bellek": 60,
+      "portlar": {
+        "tcp": [
+          139,
+          445
+        ],
+        "udp": [
+          137,
+          138
+        ]
+      },
+      "ekran": false,
+      "not_en": "Everyone on the network can read and write the shared folder.",
+      "kur": "paket"
+    },
+    {
+      "id": "okul",
+      "kategori": "ogren",
+      "ad": "Çevrimdışı okul",
+      "ad_en": "Offline school",
+      "aciklama": "Kolibri: Khan Academy ve benzeri dersler, sınıf takibiyle.",
+      "aciklama_en": "Kolibri: lessons from Khan Academy and others, with class tracking.",
+      "lisans": "MIT",
+      "ram": 2,
+      "kur": "pip",
+      "pip": "kolibri==0.19.5",
+      "yer": "kolibri",
+      "servis": [
+        "acil-kolibri.service"
+      ],
+      "paket": [
+        "python3-venv"
+      ],
+      "mb": 400,
+      "bellek": 300,
+      "adres": {
+        "port": 8280,
+        "yol": "/",
+        "ag": true
+      },
+      "portlar": {
+        "tcp": [
+          8280
+        ]
+      }
+    },
+    {
+      "id": "sesli-okuma",
+      "kategori": "ogren",
+      "ad": "Sesli okuma",
+      "ad_en": "Read aloud",
+      "aciklama": "Piper: acil rehberi ve kütüphane maddelerini sesle okur. Türkçe ve İngilizce ses.",
+      "aciklama_en": "Piper: reads the emergency guide and library articles aloud. Turkish and English voices.",
+      "lisans": "GPL 3.0",
+      "ram": 1,
+      "kur": "pip",
+      "pip": "piper-tts==1.9.2",
+      "yer": "piper",
+      "paket": [
+        "python3-venv",
+        "gstreamer1.0-alsa",
+        "alsa-utils"
+      ],
+      "mb": 350,
+      "bellek": 250,
+      "dugme": true,
+      "not": "Türkçe sesin (dfki) lisansı ticari kullanıma izin vermez: cihazı satan biri bu sesi kullanamaz. Sesler kurulum sırasında internetten iner. Hoparlör ya da kulaklık gerekir.",
+      "not_en": "The Turkish voice (dfki) is licensed for non-commercial use only: someone selling the device cannot use it. Voices download from the internet during setup. Needs a speaker or headphones."
+    }
+  ],
+  "cihazlar": [
+    {
+      "id": "pi5",
+      "ad": "Raspberry Pi 5, 500, CM5",
+      "ad_en": "Raspberry Pi 5, 500, CM5",
+      "aciklama": "Yapay zekâ için en hızlı Pi.",
+      "aciklama_en": "The fastest Pi for AI.",
+      "ram": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "sistemler": [
+        "pios",
+        "ubuntu"
+      ],
+      "yz": true
+    },
+    {
+      "id": "pi4",
+      "ad": "Raspberry Pi 4, 400, CM4",
+      "ad_en": "Raspberry Pi 4, 400, CM4",
+      "aciklama": "Ana geliştirme cihazımız.",
+      "aciklama_en": "Our main development device.",
+      "ram": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "sistemler": [
+        "pios",
+        "ubuntu"
+      ],
+      "yz": true
+    },
+    {
+      "id": "pi3",
+      "ad": "Raspberry Pi 3, 2 (v1.2), Zero 2 W",
+      "ad_en": "Raspberry Pi 3, 2 (v1.2), Zero 2 W",
+      "aciklama": "Kütüphane, harita ve hafif araçlar için. Yapay zekâya gücü yetmez.",
+      "aciklama_en": "For the library, map and light tools. Not powerful enough for AI.",
+      "ram": [
+        0.5,
+        1
+      ],
+      "sistemler": [
+        "pios"
+      ],
+      "yz": false
+    },
+    {
+      "id": "sbc",
+      "ad": "Diğer tek kart bilgisayarlar",
+      "ad_en": "Other single-board computers",
+      "aciklama": "Orange Pi, Rock Pi, Odroid, Banana Pi ve benzeri 64 bit ARM kartlar.",
+      "aciklama_en": "Orange Pi, Rock Pi, Odroid, Banana Pi and similar 64-bit ARM boards.",
+      "ram": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "sistemler": [
+        "armbian",
+        "debian"
+      ],
+      "yz": true
+    }
+  ],
+  "isletim": [
+    {
+      "id": "pios",
+      "ad": "Raspberry Pi OS Lite",
+      "not": "Debian 13 tabanlı, 64 bit. Sanal makinede denendi.",
+      "not_en": "Based on Debian 13, 64-bit. Tested in a virtual machine.",
+      "hazir": true
+    },
+    {
+      "id": "debian",
+      "ad": "Debian 13",
+      "not": "Bilgisayarlar için varsayılan.",
+      "not_en": "The default for computers.",
+      "hazir": false
+    },
+    {
+      "id": "armbian",
+      "ad": "Armbian (Debian 13)",
+      "not": "Pi dışındaki ARM kartlar için.",
+      "not_en": "For ARM boards other than the Pi.",
+      "hazir": false
+    },
+    {
+      "id": "ubuntu",
+      "ad": "Ubuntu Server LTS",
+      "not": "Ubuntu isteyen ya da donanımı onu gerektirenler için.",
+      "not_en": "For those who prefer Ubuntu or whose hardware needs it.",
+      "hazir": false
+    }
+  ],
+  "sistem": [
+    {
+      "id": "gelistirme",
+      "ad": "Geliştirme araçları",
+      "aciklama": "Derleyici ve başlık dosyaları. Cihazda program derlemeyeceksen gerekmez.",
+      "mb": 250,
+      "acik": true,
+      "ad_en": "Development tools",
+      "aciklama_en": "Compiler and header files. Not needed unless you compile programs on the device.",
+      "sistemler": [
+        "pios",
+        "debian",
+        "armbian",
+        "ubuntu"
+      ]
+    },
+    {
+      "id": "diger-wifi",
+      "ad": "Diğer Wi-Fi kartlarının sürücüleri",
+      "aciklama": "Pi'nin kendi Wi-Fi'ı bunlarsız çalışır. USB Wi-Fi adaptörü takacaksan bırak.",
+      "mb": 215,
+      "acik": true,
+      "ad_en": "Drivers for other Wi-Fi cards",
+      "aciklama_en": "The Pi's own Wi-Fi works without these. Keep them if you will use a USB Wi-Fi adapter.",
+      "sistemler": [
+        "pios"
+      ]
+    },
+    {
+      "id": "rpi-connect",
+      "ad": "Raspberry Pi Connect",
+      "aciklama": "İnternet üzerinden uzaktan erişim.",
+      "mb": 22,
+      "acik": true,
+      "ad_en": "Raspberry Pi Connect",
+      "aciklama_en": "Remote access over the internet.",
+      "sistemler": [
+        "pios"
+      ]
+    },
+    {
+      "id": "bluetooth",
+      "ad": "Bluetooth",
+      "aciklama": "Bluetooth klavye, fare, kulaklık veya hoparlör için.",
+      "mb": 6,
+      "acik": true,
+      "ad_en": "Bluetooth",
+      "aciklama_en": "For a Bluetooth keyboard, mouse, headset or speaker."
+    },
+    {
+      "id": "cloud-init",
+      "ad": "cloud-init",
+      "aciklama": "Karta yazılırken verilen ilk açılış ayarlarını uygular. Kurulumdan sonra işi kalmaz.",
+      "mb": 3,
+      "acik": true,
+      "ad_en": "cloud-init",
+      "aciklama_en": "Applies the first-boot settings given when the card is written. Has no use after setup.",
+      "sistemler": [
+        "pios",
+        "debian",
+        "armbian",
+        "ubuntu"
+      ]
+    },
+    {
+      "id": "avahi",
+      "ad": "Ağda adıyla bulunma",
+      "aciklama": "Cihaza IP adresi yerine adıyla ulaşılır.",
+      "mb": 0.3,
+      "acik": true,
+      "ad_en": "Find the device by name",
+      "aciklama_en": "Reach the device by its name instead of its IP address."
+    },
+    {
+      "id": "ssh",
+      "ad": "SSH",
+      "aciklama": "Başka bir bilgisayardan komut satırına bağlanma. Kapatırsan uzaktan bakım yapılamaz.",
+      "mb": 3,
+      "acik": true,
+      "ad_en": "SSH",
+      "aciklama_en": "Connect to the command line from another computer. Without it, remote maintenance is not possible."
+    }
+  ],
+  "kategoriler": [
+    {
+      "id": "saha",
+      "ad": "Saha ve radyo",
+      "ad_en": "Field and radio"
+    },
+    {
+      "id": "iletisim",
+      "ad": "Haberleşme",
+      "ad_en": "Communication"
+    },
+    {
+      "id": "paylasim",
+      "ad": "Paylaşım ve yazdırma",
+      "ad_en": "Sharing and printing"
+    },
+    {
+      "id": "ogren",
+      "ad": "Öğrenme",
+      "ad_en": "Learning"
+    }
+  ],
+  "modeller": [
+    {
+      "id": "pi5b",
+      "tur": "pi5",
+      "ad": "Raspberry Pi 5",
+      "islemci": "Cortex-A76, 2,4 GHz",
+      "cekirdek": 4,
+      "grafik": "VideoCore VII",
+      "ram": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ]
+    },
+    {
+      "id": "pi500",
+      "tur": "pi5",
+      "ad": "Raspberry Pi 500",
+      "islemci": "Cortex-A76, 2,4 GHz",
+      "cekirdek": 4,
+      "grafik": "VideoCore VII",
+      "ram": [
+        8
+      ]
+    },
+    {
+      "id": "pi500p",
+      "tur": "pi5",
+      "ad": "Raspberry Pi 500+",
+      "islemci": "Cortex-A76, 2,4 GHz",
+      "cekirdek": 4,
+      "grafik": "VideoCore VII",
+      "ram": [
+        16
+      ]
+    },
+    {
+      "id": "cm5",
+      "tur": "pi5",
+      "ad": "Raspberry Pi Compute Module 5",
+      "islemci": "Cortex-A76, 2,4 GHz",
+      "cekirdek": 4,
+      "grafik": "VideoCore VII",
+      "ram": [
+        2,
+        4,
+        8,
+        16
+      ]
+    },
+    {
+      "id": "pi4b",
+      "tur": "pi4",
+      "ad": "Raspberry Pi 4 B",
+      "islemci": "Cortex-A72, 1,8 GHz",
+      "cekirdek": 4,
+      "grafik": "VideoCore VI",
+      "ram": [
+        1,
+        2,
+        4,
+        8
+      ]
+    },
+    {
+      "id": "pi400",
+      "tur": "pi4",
+      "ad": "Raspberry Pi 400",
+      "islemci": "Cortex-A72, 1,8 GHz",
+      "cekirdek": 4,
+      "grafik": "VideoCore VI",
+      "ram": [
+        4
+      ]
+    },
+    {
+      "id": "cm4",
+      "tur": "pi4",
+      "ad": "Raspberry Pi Compute Module 4",
+      "islemci": "Cortex-A72, 1,5 GHz",
+      "cekirdek": 4,
+      "grafik": "VideoCore VI",
+      "ram": [
+        1,
+        2,
+        4,
+        8
+      ]
+    },
+    {
+      "id": "pi3bp",
+      "tur": "pi3",
+      "ad": "Raspberry Pi 3 B+",
+      "islemci": "Cortex-A53, 1,4 GHz",
+      "cekirdek": 4,
+      "grafik": "VideoCore IV",
+      "ram": [
+        1
+      ]
+    },
+    {
+      "id": "pi3b",
+      "tur": "pi3",
+      "ad": "Raspberry Pi 3 B",
+      "islemci": "Cortex-A53, 1,2 GHz",
+      "cekirdek": 4,
+      "grafik": "VideoCore IV",
+      "ram": [
+        1
+      ]
+    },
+    {
+      "id": "pi3ap",
+      "tur": "pi3",
+      "ad": "Raspberry Pi 3 A+",
+      "islemci": "Cortex-A53, 1,4 GHz",
+      "cekirdek": 4,
+      "grafik": "VideoCore IV",
+      "ram": [
+        0.5
+      ]
+    },
+    {
+      "id": "cm3",
+      "tur": "pi3",
+      "ad": "Raspberry Pi Compute Module 3, 3+",
+      "islemci": "Cortex-A53, 1,2 GHz",
+      "cekirdek": 4,
+      "grafik": "VideoCore IV",
+      "ram": [
+        1
+      ]
+    },
+    {
+      "id": "zero2",
+      "tur": "pi3",
+      "ad": "Raspberry Pi Zero 2 W",
+      "islemci": "Cortex-A53, 1 GHz",
+      "cekirdek": 4,
+      "grafik": "VideoCore IV",
+      "ram": [
+        0.5
+      ]
+    },
+    {
+      "id": "pi2",
+      "tur": "pi3",
+      "ad": "Raspberry Pi 2 B (v1.2)",
+      "islemci": "Cortex-A53, 900 MHz",
+      "cekirdek": 4,
+      "grafik": "VideoCore IV",
+      "ram": [
+        1
+      ]
+    },
+    {
+      "id": "opi5",
+      "tur": "sbc",
+      "ad": "Orange Pi 5, 5B, 5 Pro",
+      "islemci": "RK3588S",
+      "cekirdek": 8,
+      "grafik": "Mali-G610",
+      "ram": [
+        4,
+        8,
+        16,
+        32
+      ]
+    },
+    {
+      "id": "opi5p",
+      "tur": "sbc",
+      "ad": "Orange Pi 5 Plus, 5 Max",
+      "islemci": "RK3588",
+      "cekirdek": 8,
+      "grafik": "Mali-G610",
+      "ram": [
+        4,
+        8,
+        16,
+        32
+      ]
+    },
+    {
+      "id": "opi3b",
+      "tur": "sbc",
+      "ad": "Orange Pi 3B",
+      "islemci": "RK3566, Cortex-A55",
+      "cekirdek": 4,
+      "grafik": "Mali-G52",
+      "ram": [
+        2,
+        4,
+        8
+      ],
+      "yz": false
+    },
+    {
+      "id": "opiz3",
+      "tur": "sbc",
+      "ad": "Orange Pi Zero 3",
+      "islemci": "H618, Cortex-A53",
+      "cekirdek": 4,
+      "grafik": "Mali-G31",
+      "ram": [
+        1,
+        1.5,
+        2,
+        4
+      ],
+      "yz": false
+    },
+    {
+      "id": "rock5b",
+      "tur": "sbc",
+      "ad": "Radxa Rock 5B, 5B+",
+      "islemci": "RK3588",
+      "cekirdek": 8,
+      "grafik": "Mali-G610",
+      "ram": [
+        4,
+        8,
+        16,
+        32
+      ]
+    },
+    {
+      "id": "rock4",
+      "tur": "sbc",
+      "ad": "Radxa Rock 4",
+      "islemci": "RK3399",
+      "cekirdek": 6,
+      "grafik": "Mali-T860",
+      "ram": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "odn2",
+      "tur": "sbc",
+      "ad": "ODROID-N2+",
+      "islemci": "S922X",
+      "cekirdek": 6,
+      "grafik": "Mali-G52",
+      "ram": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "odc4",
+      "tur": "sbc",
+      "ad": "ODROID-C4",
+      "islemci": "S905X3, Cortex-A55",
+      "cekirdek": 4,
+      "grafik": "Mali-G31",
+      "ram": [
+        4
+      ],
+      "yz": false
+    },
+    {
+      "id": "odm1",
+      "tur": "sbc",
+      "ad": "ODROID-M1",
+      "islemci": "RK3568, Cortex-A55",
+      "cekirdek": 4,
+      "grafik": "Mali-G52",
+      "ram": [
+        4,
+        8
+      ],
+      "yz": false
+    },
+    {
+      "id": "bpim5",
+      "tur": "sbc",
+      "ad": "Banana Pi M5",
+      "islemci": "S905X3, Cortex-A55",
+      "cekirdek": 4,
+      "grafik": "Mali-G31",
+      "ram": [
+        4
+      ],
+      "yz": false
+    },
+    {
+      "id": "vim3",
+      "tur": "sbc",
+      "ad": "Khadas VIM3",
+      "islemci": "A311D",
+      "cekirdek": 6,
+      "grafik": "Mali-G52",
+      "ram": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "vim4",
+      "tur": "sbc",
+      "ad": "Khadas VIM4",
+      "islemci": "A311D2",
+      "cekirdek": 8,
+      "grafik": "Mali-G52",
+      "ram": [
+        8
+      ]
+    },
+    {
+      "id": "lepotato",
+      "tur": "sbc",
+      "ad": "Libre Computer Le Potato",
+      "islemci": "S905X, Cortex-A53",
+      "cekirdek": 4,
+      "grafik": "Mali-450",
+      "ram": [
+        1,
+        2
+      ],
+      "yz": false
+    }
+  ]
+}

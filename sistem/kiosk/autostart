@@ -1,0 +1,26 @@
+# 5 dakika dokunulmayınca ekran kapanır, dokununca açılır.
+swayidle -w timeout 300 'wlopm --off \*' resume 'wlopm --on \*' &
+squeekboard &
+# Kablosuz görüntü aktarma kuruluysa iPhone ve Mac'ler bu ekranı görür.
+! command -v uxplay >/dev/null || uxplay -n ACIL -nh -p &
+(
+  # Tarayıcı verisi bellekte durur: SD kart yıpranmaz, her açılış temiz başlar.
+  export XDG_CACHE_HOME="$XDG_RUNTIME_DIR/onbellek" XDG_DATA_HOME="$XDG_RUNTIME_DIR/veri"
+  # Panel 360x640 genişliğe göre çizildi, ekran 720x1280: sayfa iki kat büyütülür.
+  # Ekran ölçeği (wlr-randr --scale) kullanılmaz, Cog 0.18 onda sayfayı taşırıyor.
+  # Tam ekran yerine kenarlıksız büyütülmüş pencere: tam ekran pencere, ekran klavyesini örter.
+  export COG_PLATFORM_WL_VIEW_MAXIMIZE=1
+  # Kurulum belleğinden açılınca panel yerine kurulum ekranı gelir (8070).
+  adres=http://127.0.0.1:8080/; grep -qw boot=live /proc/cmdline && adres=http://127.0.0.1:8070/
+  until curl -sf -o /dev/null $adres; do sleep 1; done
+  sleep 1 # klavye gizlensin: açılırken görünürse Cog küçük kalabiliyor
+  while :; do
+    if command -v cog >/dev/null; then
+      cog --scale=2 --platform=wl --doc-viewer --webprocess-failure=restart --bg-color=#151917 \
+        --content-filter=/opt/acil/kiosk/filtre.json $adres
+    else
+      python3 /opt/acil/kiosk/pencere.py /opt/acil/kiosk/filtre.json $adres
+    fi
+    sleep 2
+  done
+) &
