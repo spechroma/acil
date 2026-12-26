@@ -279,3 +279,10 @@ def test_own_model_without_address_needs_a_local_copy(tmp_path):
     with open(copy, "wb") as f:  # seyrek dosya: yalnız boyutu doğru
         f.truncate(Catalog().items["kumru-2b"]["boyut"])
     assert "elde_yok" not in kumru()
+
+
+def test_bitcoin_qr_matches_the_donation_address():
+    # Adres değişince QR da yeniden üretilmeli (segno ile; başlığa "bitcoin:ADRES" yazılır).
+    address = json.loads((ROOT / "kurulum/destek.json").read_text("utf-8"))["bitcoin"]
+    assert re.fullmatch(r"bc1[02-9ac-hj-np-z]{11,71}", address)
+    assert f"<title>bitcoin:{address}</title>" in (ROOT / "kurulum/web/bitcoin.svg").read_text("utf-8")

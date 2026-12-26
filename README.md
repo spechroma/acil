@@ -55,6 +55,16 @@ Seçtiklerinin kaç GB tuttuğunu ve kartta ne kadar yer kaldığını gösterir
 - **İçerik:** Eklemek ya da çıkarmak için Sistem → **İçerik**. İnternetsiz bir cihaza USB bellekle de taşınabilir.
 - **Güncelleme:** Sistem → **Güncelleme**. Cihaz onay vermeden kurmaz ve önceki sürüme tek düğmeyle döner.
 
+## Bağış
+
+A.C.İ.L. ücretsizdir ve reklam içermez; geliştirmesi bağışla sürer. Bitcoin ile bağış:
+
+`bc1qk5s2nch48rzkm4aczv5zukjmq4nc7j727z6zqz`
+
+<img src="kurulum/web/bitcoin.svg" alt="Bitcoin adresinin QR kodu" width="148" height="148">
+
+Kartla bağış yolu henüz yok. Kurumsal sponsorluk için: spechroma@protonmail.com
+
 ## İletişim
 
 Hata ve öneriler için [Issues](https://github.com/spechroma/acil/issues). Sponsorluk ve diğer konular için: spechroma@protonmail.com

@@ -196,12 +196,26 @@ const head = (title, text) => `<h1>${title}</h1><p>${text}</p>`;
 function support() {
   const d = catalog.destek, safe = (u) => /^(https:|mailto:)/.test(u ?? "") ? esc(u) : "";
   const links = [[d.bagis, t("Bağış yap")], [d.sponsorluk, t("Kurumsal sponsor ol")]].filter(([u]) => safe(u));
+  const btc = /^bc1[02-9ac-hj-np-z]{11,71}$/.test(d.bitcoin ?? "") ? d.bitcoin : "";
   return `<div class="support"><h2>${t("Destekleyenler")}</h2>
     <p>${t("A.C.İ.L. ücretsizdir ve reklam içermez. Geliştirmesi bağış ve kurumsal sponsorlukla sürer.")}</p>
     ${d.sponsorlar.length ? `<p>${d.sponsorlar.map((s) => esc(s)).join(", ")}</p>` : ""}
     ${links.length ? `<div class="actions">${links.map(([u, name]) => `<a class="button" href="${safe(u)}" target="_blank" rel="noopener">${name}</a>`).join("")}</div>`
-      : `<p class="muted">${t("Bağış ve sponsorluk başvuruları henüz açılmadı.")}</p>`}</div>`;
+      : ""}
+    ${btc ? `<div class="btc"><img src="bitcoin.svg" alt="${t("Bitcoin adresinin QR kodu")}" width="148" height="148">
+      <div><p><b>${t("Bitcoin ile bağış")}</b></p><p class="muted">${t("Telefondaki cüzdanla kodu tara ya da adresi kopyala.")}</p>
+      <input id="btc-adres" readonly value="${esc(btc)}" aria-label="${t("Bitcoin adresi")}">
+      <button type="button" id="btc-kopyala">${t("Kopyala")}</button></div></div>` : ""}
+    ${links.length || btc ? "" : `<p class="muted">${t("Bağış ve sponsorluk başvuruları henüz açılmadı.")}</p>`}</div>`;
 }
+// Adres seçilip panoya kopyalanır; panoya erişim yoksa (http) seçili kalır, kullanıcı kendisi kopyalar.
+document.addEventListener("click", async (e) => {
+  if (e.target.id !== "btc-kopyala") return;
+  const field = $("#btc-adres");
+  field.select();
+  try { await navigator.clipboard.writeText(field.value); e.target.textContent = t("Kopyalandı"); }
+  catch { e.target.textContent = t("Seçildi, Ctrl+C ile kopyala"); }
+});
 
 // --- Harita sayfası ---
 const KITA = { avrupa: "Avrupa", asya: "Asya", afrika: "Afrika", "kuzey-amerika": "Kuzey Amerika", "guney-amerika": "Güney Amerika", okyanusya: "Okyanusya", antarktika: "Antarktika" };
