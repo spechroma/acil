@@ -1260,12 +1260,11 @@
     },
     {
       "id": "pi3",
-      "ad": "Raspberry Pi 3, 2 (v1.2), Zero 2 W",
-      "ad_en": "Raspberry Pi 3, 2 (v1.2), Zero 2 W",
+      "ad": "Raspberry Pi 3, 2 (v1.2)",
+      "ad_en": "Raspberry Pi 3, 2 (v1.2)",
       "aciklama": "Kütüphane, harita ve hafif araçlar için. Yapay zekâya gücü yetmez.",
       "aciklama_en": "For the library, map and light tools. Not powerful enough for AI.",
       "ram": [
-        0.5,
         1
       ],
       "sistemler": [
@@ -1543,17 +1542,6 @@
       ]
     },
     {
-      "id": "pi3ap",
-      "tur": "pi3",
-      "ad": "Raspberry Pi 3 A+",
-      "islemci": "Cortex-A53, 1,4 GHz",
-      "cekirdek": 4,
-      "grafik": "VideoCore IV",
-      "ram": [
-        0.5
-      ]
-    },
-    {
       "id": "cm3",
       "tur": "pi3",
       "ad": "Raspberry Pi Compute Module 3, 3+",
@@ -1562,17 +1550,6 @@
       "grafik": "VideoCore IV",
       "ram": [
         1
-      ]
-    },
-    {
-      "id": "zero2",
-      "tur": "pi3",
-      "ad": "Raspberry Pi Zero 2 W",
-      "islemci": "Cortex-A53, 1 GHz",
-      "cekirdek": 4,
-      "grafik": "VideoCore IV",
-      "ram": [
-        0.5
       ]
     },
     {
