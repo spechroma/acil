@@ -10,6 +10,8 @@
 
 Telefonlar cihazın kendi Wi-Fi ağına bağlanıp bunları kullanabilir. Ücretsizdir, reklam içermez, açık kaynaktır (GNU GPL 3.0). [Project N.O.M.A.D.](https://www.projectnomad.us)'dan esinlenildi; farkı ucuz ARM kartları ve Türkçeyi hedeflemesi.
 
+![Panel: ana ekran, toplanma alanları haritası, acil rehber ve kütüphane araması](belgeler/ekran/panel.png)
+
 > **Alfa sürüm.** Gerçek Raspberry Pi'de henüz denenmedi; resmî Raspberry Pi OS imajıyla sanal makinede kuruldu, güncellendi ve geri alındı. Denerseniz bulduklarınızı [Issues](https://github.com/spechroma/acil/issues) bölümüne yazmanızı rica ederiz.
 
 ## Kurulum
@@ -45,6 +47,8 @@ Komut bitince ekrana bir adres (ör. `http://192.168.1.40:8070`) ve 6 haneli bir
 - kütüphane, yapay zekâ modeli ve araçlar
 
 Seçtiklerinin kaç GB tuttuğunu ve kartta ne kadar yer kaldığını gösterir. Seçimden sonra içerik iner ve cihaz yeniden başlar. SSH penceresini kapatsan da kurulum sürer.
+
+![Kurulum ekranı](belgeler/ekran/kurulum.png)
 
 ## Kurulumdan sonra
 

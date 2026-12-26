@@ -1,0 +1,57 @@
+name: Hata bildir
+description: Kurulumda ya da cihazda bir şey çalışmıyorsa
+labels: ["hata"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Teşekkürler. Cihaz bilgileri sorunu bulmamızı çok kolaylaştırır.
+        Parola, Wi-Fi parolası ya da kişisel not gibi bilgileri yazma.
+  - type: dropdown
+    id: kart
+    attributes:
+      label: Kart
+      options:
+        - Raspberry Pi 5
+        - Raspberry Pi 4
+        - Raspberry Pi 3 B / 3 B+
+        - Raspberry Pi dışı bir kart (aşağıya yaz)
+    validations:
+      required: true
+  - type: input
+    id: kart-ayrinti
+    attributes:
+      label: Bellek ve kart ayrıntısı
+      placeholder: "ör. 4 GB; Orange Pi 5 ise adı"
+  - type: dropdown
+    id: ekran
+    attributes:
+      label: Kurulum türü
+      options:
+        - Ekranlı
+        - Ekransız
+    validations:
+      required: true
+  - type: input
+    id: sistem
+    attributes:
+      label: İşletim sistemi
+      placeholder: "ör. Raspberry Pi OS Lite 64 bit (trixie), 2026-11-24"
+  - type: input
+    id: surum
+    attributes:
+      label: A.C.İ.L. sürümü
+      description: Panelde Sistem → Güncelleme'de yazar. Kurulum sırasındaysa boş bırak.
+  - type: textarea
+    id: ne-oldu
+    attributes:
+      label: Ne oldu?
+      description: Ne yaptın, ne bekliyordun, ne oldu?
+    validations:
+      required: true
+  - type: textarea
+    id: gunluk
+    attributes:
+      label: Günlük (isteğe bağlı)
+      description: "Kurulumda sorun çıktıysa: sudo journalctl -u acil-uzak-kurulum -n 50 --no-pager"
+      render: text

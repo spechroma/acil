@@ -1,0 +1,37 @@
+name: Deneme raporu
+description: Gerçek cihazda denedim, sorun olsun olmasın sonucu paylaşıyorum
+labels: ["deneme"]
+body:
+  - type: markdown
+    attributes:
+      value: A.C.İ.L. henüz gerçek cihazda denenmedi; her rapor çok değerli. Parola ya da kişisel bilgi yazma.
+  - type: input
+    id: kart
+    attributes:
+      label: Kart ve bellek
+      placeholder: "ör. Raspberry Pi 4, 4 GB"
+    validations:
+      required: true
+  - type: input
+    id: kurulum
+    attributes:
+      label: Kurulum türü ve seçilen içerik
+      placeholder: "ör. ekransız; önerilen paket"
+  - type: checkboxes
+    id: calisan
+    attributes:
+      label: Çalışanlar
+      options:
+        - label: Tek komutla kurulum
+        - label: Kurulum ekranı (tarayıcıdan)
+        - label: Panel / cihazın Wi-Fi ağı
+        - label: Harita ve toplanma alanları
+        - label: Kütüphane
+        - label: Acil rehber
+        - label: Yapay zekâ
+        - label: Güncelleme
+  - type: textarea
+    id: notlar
+    attributes:
+      label: Notlar
+      description: Çalışmayanlar, yavaşlık, pil süresi, sıcaklık; ne gözlediysen.
